@@ -22,8 +22,10 @@ func play(stream: AudioStream, volume: float = 0.5, fade: float = 2.0, exclusive
 		player.stream = stream
 		player.bus = &"Music"
 		player.volume_db = SILENT_DB
+		player.finished.connect(_on_player_finished.bind(player))
 		add_child(player)
 		_players[stream] = player
+	player.set_meta(&"stopping", false)
 	if not player.playing:
 		player.volume_db = SILENT_DB
 		player.play()
@@ -33,12 +35,18 @@ func play(stream: AudioStream, volume: float = 0.5, fade: float = 2.0, exclusive
 func stop(stream: AudioStream, fade: float = 1.0) -> void:
 	var player: AudioStreamPlayer = _players.get(stream)
 	if player != null and player.playing:
+		player.set_meta(&"stopping", true)
 		_fade(player, SILENT_DB, fade, true)
 
 
 func stop_all(fade: float = 1.0) -> void:
 	for stream in _players:
 		stop(stream, fade)
+
+
+func _on_player_finished(player: AudioStreamPlayer) -> void:
+	if not player.get_meta(&"stopping", false):
+		player.play()
 
 
 func _fade(player: AudioStreamPlayer, to_db: float, duration: float, stop_after: bool) -> void:

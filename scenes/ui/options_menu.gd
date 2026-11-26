@@ -31,20 +31,26 @@ func _ready() -> void:
 	center.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	add_child(center)
 
-	var panel := PanelContainer.new()
-	var style := StyleBoxFlat.new()
-	style.bg_color = Color(0.09, 0.07, 0.06, 0.95)
-	style.border_color = Color(0.55, 0.42, 0.3)
-	style.set_border_width_all(1)
-	style.set_content_margin_all(6)
-	panel.add_theme_stylebox_override(&"panel", style)
-	center.add_child(panel)
+	var frame := NinePatchRect.new()
+	frame.texture = UIKit.MENU_BOX
+	frame.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	frame.patch_margin_left = UIKit.BOX_PATCH_MARGIN
+	frame.patch_margin_right = UIKit.BOX_PATCH_MARGIN
+	frame.patch_margin_top = UIKit.BOX_PATCH_MARGIN
+	frame.patch_margin_bottom = UIKit.BOX_PATCH_MARGIN
+	center.add_child(frame)
+
+	var margin := UIKit.make_margin(12, 10)
+	margin.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	frame.add_child(margin)
 
 	var list := VBoxContainer.new()
-	list.add_theme_constant_override(&"separation", -3)
-	panel.add_child(list)
+	list.alignment = BoxContainer.ALIGNMENT_CENTER
+	list.add_theme_constant_override(&"separation", 2)
+	margin.add_child(list)
 
 	var title := UIKit.make_label("OPÇÕES")
+	UIKit.make_compact(title)
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	list.add_child(title)
 
@@ -59,6 +65,10 @@ func _ready() -> void:
 	_fullscreen_button = _add_button(list, "", _toggle_fullscreen)
 	_add_button(list, "Voltar", _close)
 	_refresh_toggles()
+
+	var fit_frame := func() -> void: frame.custom_minimum_size = margin.get_combined_minimum_size()
+	margin.minimum_size_changed.connect(fit_frame)
+	fit_frame.call()
 
 	_first_focus.grab_focus.call_deferred()
 
@@ -97,6 +107,7 @@ func _add_volume_row(parent: Control, text: String, value: float, setter: Callab
 	parent.add_child(row)
 
 	var name_label := UIKit.make_label(text)
+	UIKit.make_compact(name_label)
 	name_label.custom_minimum_size.x = 72
 	row.add_child(name_label)
 
@@ -111,6 +122,7 @@ func _add_volume_row(parent: Control, text: String, value: float, setter: Callab
 	row.add_child(slider)
 
 	var value_label := UIKit.make_label("%d%%" % roundi(value * 100.0))
+	UIKit.make_compact(value_label)
 	value_label.custom_minimum_size.x = 30
 	value_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	row.add_child(value_label)
@@ -129,6 +141,7 @@ func _add_volume_row(parent: Control, text: String, value: float, setter: Callab
 
 func _add_button(parent: Control, text: String, callback: Callable) -> Button:
 	var button := UIKit.make_text_button(text)
+	UIKit.make_compact(button)
 	button.alignment = HORIZONTAL_ALIGNMENT_LEFT
 	button.pressed.connect(callback)
 	parent.add_child(button)

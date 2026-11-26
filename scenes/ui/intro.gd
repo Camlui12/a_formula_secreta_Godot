@@ -22,7 +22,7 @@ const MENU_SELECTOR_OFFSET_Y := 2.0
 const MENU_SELECTOR_BOB := 4.0
 const MENU_SELECTOR_BOB_TIME := 0.5
 
-const CURTAINS_SPEED_SCALE := 0.5
+const CURTAINS_SPEED_SCALE := 1.0
 
 const BOOK_ZOOM_TEXTURE := preload("res://assets/sprites/livroZoom.png")
 const BG_CENTER := Vector2(160, 90)
@@ -58,7 +58,7 @@ const FIRE_SOUND_FADE_IN := 1.0
 const FIRE_SOUND_FADE_OUT := 1.0
 
 const CLICK_PROMPT_TEXT := "Clique para continuar"
-const CLICK_PROMPT_DELAY := 2.5
+const CLICK_PROMPT_DELAY := 0.5
 const CLICK_PROMPT_MARGIN := 6
 const CLICK_PROMPT_BLINK_TIME := 0.5
 
@@ -204,7 +204,7 @@ func _on_texture_button_pressed() -> void:
 	var fade_tween = create_tween()
 	fade_tween.tween_property(bg_bright, "modulate:a", 0.0, 1.5)
 	
-	await get_tree().create_timer(1.5).timeout
+	await fade_tween.finished
 	await get_tree().create_timer(CLICK_PROMPT_DELAY).timeout
 
 	show_click_prompt()

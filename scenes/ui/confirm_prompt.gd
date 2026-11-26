@@ -37,14 +37,19 @@ func _ready() -> void:
 	box.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	center.add_child(box)
 
+	var margin := UIKit.make_margin(12, 8)
+	margin.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	box.add_child(margin)
+
 	var list := VBoxContainer.new()
 	list.alignment = BoxContainer.ALIGNMENT_CENTER
-	list.add_theme_constant_override(&"separation", -4)
-	list.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	box.add_child(list)
+	list.add_theme_constant_override(&"separation", 4)
+	margin.add_child(list)
 
-	var label := UIKit.make_label(message, 16)
+	var label := UIKit.make_label(message, UIKit.DEFAULT_SIZE)
+	UIKit.make_compact(label)
 	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	label.add_theme_constant_override(&"line_spacing", 2)
 	list.add_child(label)
 
 	var row := HBoxContainer.new()
@@ -52,13 +57,19 @@ func _ready() -> void:
 	row.add_theme_constant_override(&"separation", 40)
 	list.add_child(row)
 
-	var yes := UIKit.make_text_button("Sim")
-	yes.pressed.connect(answered.emit.bind(true))
+	var yes := _make_button("Sim", true)
 	row.add_child(yes)
-	_no_button = UIKit.make_text_button("Não")
-	_no_button.pressed.connect(answered.emit.bind(false))
+	_no_button = _make_button("Não", false)
 	row.add_child(_no_button)
 	_no_button.grab_focus.call_deferred()
+
+
+func _make_button(text: String, accepted: bool) -> Button:
+	var button := UIKit.make_text_button(text)
+	UIKit.make_compact(button)
+	button.custom_minimum_size.x = 36
+	button.pressed.connect(answered.emit.bind(accepted))
+	return button
 
 
 func _unhandled_input(event: InputEvent) -> void:

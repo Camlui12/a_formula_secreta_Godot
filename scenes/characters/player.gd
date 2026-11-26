@@ -16,6 +16,10 @@ signal died
 @export_range(0.1, 1.0) var slow_multiplier: float = 0.5
 @export var slow_time: float = 0.5
 
+@export_group("Empurrão")
+@export var nudge_distance: float = 7.0
+@export var nudge_time: float = 0.1
+
 var facing_direction: Vector2 = Vector2.DOWN
 var facing_name: StringName = &"down"
 var current_health: int = 0
@@ -34,6 +38,8 @@ var slow_after_knockback := false
 var _invulnerability_timer: Timer
 var _slow_timer: Timer
 var _flash_tween: Tween
+var _nudge_direction := Vector2.ZERO
+var _nudge_elapsed := 0.0
 
 
 func _ready() -> void:
@@ -43,6 +49,30 @@ func _ready() -> void:
 	add_to_group(&"gameplay")
 	_invulnerability_timer = _make_timer(func(): is_invulnerable = false)
 	_slow_timer = _make_timer(func(): speed_multiplier = 1.0)
+
+
+func _physics_process(delta: float) -> void:
+	if _nudge_direction == Vector2.ZERO:
+		return
+	var from := _nudge_offset(_nudge_elapsed)
+	_nudge_elapsed = minf(_nudge_elapsed + delta, nudge_time)
+	var step := _nudge_offset(_nudge_elapsed) - from
+	if _nudge_elapsed >= nudge_time:
+		_nudge_direction = Vector2.ZERO
+	if not is_dead:
+		move_and_collide(step)
+
+
+func nudge(direction: Vector2) -> void:
+	if direction.is_zero_approx() or is_dead or frozen:
+		return
+	_nudge_direction = direction.normalized()
+	_nudge_elapsed = 0.0
+
+
+func _nudge_offset(elapsed: float) -> Vector2:
+	var t := clampf(elapsed / maxf(nudge_time, 0.001), 0.0, 1.0)
+	return _nudge_direction * nudge_distance * (1.0 - (1.0 - t) * (1.0 - t))
 
 
 func get_movement_input() -> Vector2:

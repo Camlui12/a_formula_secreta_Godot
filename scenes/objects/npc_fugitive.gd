@@ -26,7 +26,11 @@ func _ready() -> void:
 func _physics_process(delta: float) -> void:
 	var collision := move_and_collide(velocity * delta)
 	if collision != null:
-		velocity = velocity.bounce(collision.get_normal())
+		var normal := collision.get_normal()
+		velocity = velocity.bounce(normal)
+		var body := collision.get_collider() as Player
+		if body != null:
+			body.nudge(-normal)
 
 	var pos := global_position
 	if (pos.x < world_bounds.position.x and velocity.x < 0.0) or (pos.x > world_bounds.end.x and velocity.x > 0.0):

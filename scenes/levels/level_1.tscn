@@ -127,10 +127,10 @@ position = Vector2(418, 1051.33)
 position = Vector2(510, 988.67)
 
 [node name="Stone3" parent="Stones" unique_id=900000031 instance=ExtResource("5_stone")]
-position = Vector2(831.33, 958)
+position = Vector2(784, 1008)
 
 [node name="Stone4" parent="Stones" unique_id=900000032 instance=ExtResource("5_stone")]
-position = Vector2(772.67, 1062)
+position = Vector2(784, 1040)
 
 [node name="DialogueTriggers" type="Node2D" parent="." unique_id=900000033]
 
@@ -146,6 +146,7 @@ shape = SubResource("Shape_dialogo0")
 position = Vector2(1265, 942.67)
 script = ExtResource("7_trigger")
 ends_level = true
+mood = "animado"
 text = "“Rápido, para dentro da igreja!\nÉ o lugar mais seguro!”"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="DialogueTriggers/dialogo2" unique_id=900000039]

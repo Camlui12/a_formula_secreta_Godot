@@ -10,6 +10,12 @@ const DISTRACTION_LINE := "“Se eu lançar a pedra longe o bastante…\nele vai
 
 const END_TEXT := "Fim da Parte 1."
 
+const TILE_SIZE := 32
+const MAP_TILES := Vector2i(61, 35)
+const MAP_RECT := Rect2(0, 0, MAP_TILES.x * TILE_SIZE, MAP_TILES.y * TILE_SIZE)
+const WALL_LAYER := 1
+const BOUNDS_THICKNESS := 64.0
+
 @export var skip_intro: bool = false
 
 @onready var player: Player = $Player
@@ -22,6 +28,7 @@ func _ready() -> void:
 	GameManager.set_gameplay_active(false)
 	GameManager.can_pause = false
 	_setup_camera_limits()
+	_create_map_bounds()
 
 	player.died.connect(_end_run.bind("Niccolò sucumbiu às chamas!"))
 	for node in get_tree().get_nodes_in_group(&"guards"):
@@ -58,7 +65,7 @@ func _play_story() -> void:
 		await GameManager.transition_finished
 	MusicManager.play(MUSIC, 0.5, 4.0)
 	await get_tree().create_timer(2.0).timeout
-	await DialogueManager.say_lines(STORY_LINES)
+	await DialogueManager.say_lines(STORY_LINES, -1.0, DialogueManager.MOOD_SAD)
 
 
 func _on_guard_distracted() -> void:
@@ -80,7 +87,7 @@ func _finish_level() -> void:
 	_ended = true
 	GameManager.can_pause = false
 	GameManager.set_gameplay_active(false)
-	await DialogueManager.say_text(END_TEXT)
+	await DialogueManager.say_text(END_TEXT, -1.0, DialogueManager.MOOD_SAD)
 	MusicManager.stop_all(1.5)
 	GameManager.go_to_menu()
 
@@ -98,19 +105,31 @@ func _setup_camera_limits() -> void:
 	var camera := player.get_node_or_null("Camera2D") as Camera2D
 	if camera == null:
 		return
-	var bounds := Rect2()
-	for node in find_children("*", "TileMap", true, false) + find_children("*", "TileMapLayer", true, false):
-		var map := node as Node2D
-		var tile_set: TileSet = map.get(&"tile_set")
-		var used: Rect2i = map.call(&"get_used_rect")
-		if tile_set == null or used.size == Vector2i.ZERO:
-			continue
-		var size := Vector2(tile_set.tile_size)
-		var area := Rect2(map.global_position + Vector2(used.position) * size, Vector2(used.size) * size)
-		bounds = area if bounds.size == Vector2.ZERO else bounds.merge(area)
-	if bounds.size == Vector2.ZERO:
-		return
-	camera.limit_left = int(bounds.position.x)
-	camera.limit_top = int(bounds.position.y)
-	camera.limit_right = int(bounds.end.x)
-	camera.limit_bottom = int(bounds.end.y)
+	camera.limit_left = int(MAP_RECT.position.x)
+	camera.limit_top = int(MAP_RECT.position.y)
+	camera.limit_right = int(MAP_RECT.end.x)
+	camera.limit_bottom = int(MAP_RECT.end.y)
+	camera.reset_smoothing()
+
+
+func _create_map_bounds() -> void:
+	var body := StaticBody2D.new()
+	body.name = &"MapBounds"
+	body.collision_layer = WALL_LAYER
+	body.collision_mask = 0
+	var t := BOUNDS_THICKNESS
+	var r := MAP_RECT
+	var sides := [
+		Rect2(r.position.x - t, r.position.y - t, r.size.x + t * 2.0, t),
+		Rect2(r.position.x - t, r.end.y, r.size.x + t * 2.0, t),
+		Rect2(r.position.x - t, r.position.y, t, r.size.y),
+		Rect2(r.end.x, r.position.y, t, r.size.y),
+	]
+	for side: Rect2 in sides:
+		var shape := RectangleShape2D.new()
+		shape.size = side.size
+		var collision := CollisionShape2D.new()
+		collision.shape = shape
+		collision.position = side.get_center()
+		body.add_child(collision)
+	add_child(body)

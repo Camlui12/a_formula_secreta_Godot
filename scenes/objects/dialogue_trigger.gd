@@ -6,7 +6,6 @@ signal completed
 @export_multiline var text: String = ""
 @export var one_shot: bool = true
 @export var ends_level: bool = false
-@export_enum("padrão", "neutro", "triste", "animado") var mood: String = "padrão"
 
 var _used := false
 
@@ -17,13 +16,14 @@ func _ready() -> void:
 
 
 func _on_body_entered(body: Node2D) -> void:
-	if _used or text.is_empty() or not body is Player:
+	if _used or (text.is_empty() and not ends_level) or not body is Player:
 		return
 	if not GameManager.gameplay_active:
 		return
 	_used = one_shot
 	GameManager.set_gameplay_active(false)
-	await DialogueManager.say_text(text, -1.0, mood)
+	if not text.is_empty():
+		await DialogueManager.say_text(text)
 	if ends_level:
 		completed.emit()
 	else:

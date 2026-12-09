@@ -9,11 +9,14 @@
 [ext_resource type="PackedScene" path="res://scenes/objects/npc_fugitive.tscn" id="6_npc"]
 [ext_resource type="Script" path="res://scenes/objects/dialogue_trigger.gd" id="7_trigger"]
 
-[sub_resource type="RectangleShape2D" id="Shape_dialogo2"]
+[sub_resource type="RectangleShape2D" id="Shape_dialogue2"]
 size = Vector2(32.67, 98.67)
 
-[sub_resource type="RectangleShape2D" id="Shape_dialogo0"]
+[sub_resource type="RectangleShape2D" id="Shape_dialogue0"]
 size = Vector2(33.33, 94)
+
+[sub_resource type="RectangleShape2D" id="Shape_church_door"]
+size = Vector2(96, 32)
 
 [node name="Level1" type="Node2D" unique_id=1118638575]
 script = ExtResource("1_x42e6")
@@ -121,53 +124,66 @@ hidden_until_near = true
 [node name="Stones" type="Node2D" parent="." unique_id=900000028]
 
 [node name="Stone1" parent="Stones" unique_id=900000029 instance=ExtResource("5_stone")]
-position = Vector2(418, 1051.33)
+position = Vector2(432, 1040)
 
 [node name="Stone2" parent="Stones" unique_id=900000030 instance=ExtResource("5_stone")]
 position = Vector2(510, 988.67)
 
 [node name="Stone3" parent="Stones" unique_id=900000031 instance=ExtResource("5_stone")]
-position = Vector2(784, 1008)
+position = Vector2(816, 976)
 
 [node name="Stone4" parent="Stones" unique_id=900000032 instance=ExtResource("5_stone")]
 position = Vector2(784, 1040)
 
 [node name="DialogueTriggers" type="Node2D" parent="." unique_id=900000033]
 
-[node name="dialogo0" type="Area2D" parent="DialogueTriggers" unique_id=900000034]
+[node name="Dialogue0" type="Area2D" parent="DialogueTriggers" unique_id=900000034]
 position = Vector2(496, 1009)
 script = ExtResource("7_trigger")
 text = "“Niccolò! Use a cabeça!\nFaça o guarda olhar para outro lado!”"
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="DialogueTriggers/dialogo0" unique_id=900000035]
-shape = SubResource("Shape_dialogo0")
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DialogueTriggers/Dialogue0" unique_id=900000035]
+shape = SubResource("Shape_dialogue0")
 
-[node name="dialogo2" type="Area2D" parent="DialogueTriggers" unique_id=900000038]
+[node name="Dialogue2" type="Area2D" parent="DialogueTriggers" unique_id=900000038]
 position = Vector2(1265, 942.67)
 script = ExtResource("7_trigger")
-ends_level = true
-mood = "animado"
 text = "“Rápido, para dentro da igreja!\nÉ o lugar mais seguro!”"
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="DialogueTriggers/dialogo2" unique_id=900000039]
-shape = SubResource("Shape_dialogo2")
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DialogueTriggers/Dialogue2" unique_id=900000039]
+shape = SubResource("Shape_dialogue2")
+
+[node name="ChurchDoor" type="Area2D" parent="DialogueTriggers" unique_id=900000045]
+position = Vector2(1616, 400)
+script = ExtResource("7_trigger")
+ends_level = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DialogueTriggers/ChurchDoor" unique_id=900000046]
+shape = SubResource("Shape_church_door")
 
 [node name="Npcs" type="Node2D" parent="." unique_id=900000040]
 
 [node name="Npc1" parent="Npcs" unique_id=900000041 instance=ExtResource("6_npc")]
-position = Vector2(300, 950)
+position = Vector2(240, 966)
 
 [node name="Npc2" parent="Npcs" unique_id=900000042 instance=ExtResource("6_npc")]
-position = Vector2(350, 900)
+position = Vector2(336, 806)
 
 [node name="Npc3" parent="Npcs" unique_id=900000043 instance=ExtResource("6_npc")]
-position = Vector2(400, 980)
+position = Vector2(400, 966)
 
 [node name="Guard1" parent="." unique_id=772008957 instance=ExtResource("3_nsrm0")]
-position = Vector2(637.33, 1022.67)
+position = Vector2(624, 1008)
+patrol_axis = 0
+patrol_range = 8.0
+investigate_wait = 5.0
+hearing_radius = 180.0
 
 [node name="Guard2" parent="." unique_id=900000044 instance=ExtResource("3_nsrm0")]
-position = Vector2(960.67, 1053.33)
+position = Vector2(1040, 976)
+patrol_axis = 0
+patrol_range = 8.0
+investigate_wait = 5.0
 
 [node name="Player" parent="." unique_id=1035644401 instance=ExtResource("2_nsrm0")]
 position = Vector2(32, 1024)

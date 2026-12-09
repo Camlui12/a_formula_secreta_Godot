@@ -15,6 +15,7 @@ const MAP_TILES := Vector2i(61, 35)
 const MAP_RECT := Rect2(0, 0, MAP_TILES.x * TILE_SIZE, MAP_TILES.y * TILE_SIZE)
 const WALL_LAYER := 1
 const BOUNDS_THICKNESS := 64.0
+const FIRE_BARRIER_CELLS: Array[Vector2i] = [Vector2i(6, 29), Vector2i(17, 29), Vector2i(24, 28)]
 
 @export var skip_intro: bool = false
 
@@ -29,6 +30,7 @@ func _ready() -> void:
 	GameManager.can_pause = false
 	_setup_camera_limits()
 	_create_map_bounds()
+	_create_fire_barriers()
 
 	player.died.connect(_end_run.bind("Niccolò sucumbiu às chamas!"))
 	for node in get_tree().get_nodes_in_group(&"guards"):
@@ -65,7 +67,7 @@ func _play_story() -> void:
 		await GameManager.transition_finished
 	MusicManager.play(MUSIC, 0.5, 4.0)
 	await get_tree().create_timer(2.0).timeout
-	await DialogueManager.say_lines(STORY_LINES, -1.0, DialogueManager.MOOD_SAD)
+	await DialogueManager.say_lines(STORY_LINES)
 
 
 func _on_guard_distracted() -> void:
@@ -87,7 +89,7 @@ func _finish_level() -> void:
 	_ended = true
 	GameManager.can_pause = false
 	GameManager.set_gameplay_active(false)
-	await DialogueManager.say_text(END_TEXT, -1.0, DialogueManager.MOOD_SAD)
+	await DialogueManager.say_text(END_TEXT)
 	MusicManager.stop_all(1.5)
 	GameManager.go_to_menu()
 
@@ -131,5 +133,20 @@ func _create_map_bounds() -> void:
 		var collision := CollisionShape2D.new()
 		collision.shape = shape
 		collision.position = side.get_center()
+		body.add_child(collision)
+	add_child(body)
+
+
+func _create_fire_barriers() -> void:
+	var body := StaticBody2D.new()
+	body.name = &"FireBarriers"
+	body.collision_layer = WALL_LAYER
+	body.collision_mask = 0
+	for cell in FIRE_BARRIER_CELLS:
+		var shape := RectangleShape2D.new()
+		shape.size = Vector2.ONE * TILE_SIZE
+		var collision := CollisionShape2D.new()
+		collision.shape = shape
+		collision.position = (Vector2(cell) + Vector2(0.5, 0.5)) * TILE_SIZE
 		body.add_child(collision)
 	add_child(body)

@@ -164,7 +164,10 @@ animations = [{
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_f6jof"]
 size = Vector2(15, 25.21875)
 
-[node name="Player" type="CharacterBody2D" unique_id=1035644401]
+[sub_resource type="CircleShape2D" id="CircleShape2D_interact"]
+radius = 24.0
+
+[node name="Player" type="CharacterBody2D" unique_id=1035644401 groups=["Player"]]
 script = ExtResource("1_onrkg")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1319964094]
@@ -187,3 +190,9 @@ script = ExtResource("3_76oj4")
 
 [node name="Walk" type="Node" parent="StateMachine" unique_id=237758840]
 script = ExtResource("4_dyp2m")
+
+[node name="InteractionArea" type="Area2D" parent="." unique_id=1428571903]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="InteractionArea" unique_id=1957283401]
+position = Vector2(0.5, 1.5)
+shape = SubResource("CircleShape2D_interact")

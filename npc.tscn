@@ -1,0 +1,47 @@
+[gd_scene format=3 uid="uid://ce08buc0fvmiw"]
+
+[ext_resource type="Script" uid="uid://ccbfvsdku1ilb" path="res://npc.gd" id="1_ideak"]
+[ext_resource type="Texture2D" uid="uid://bucf5u5h07v0y" path="res://assets/sprites/young_niccolo.png" id="2_xxcha"]
+[ext_resource type="Script" uid="uid://cu7yps57xqnk4" path="res://scripts/NPC/Interaction/Components/InteractableComponent.gd" id="3_interactable"]
+[ext_resource type="Script" uid="uid://22hsw7sfg3py" path="res://scripts/NPC/Interaction/InteractionBehavior.gd" id="4_bc6q4"]
+[ext_resource type="Script" uid="uid://dd35navnyjmhn" path="res://scripts/NPC/Interaction/Behaviors/QuestGiverBehavior.gd" id="5_d61ma"]
+[ext_resource type="Script" uid="uid://bwphcpso7xqke" path="res://scripts/NPC/Interaction/Behaviors/BarkBehavior.gd" id="5_mcvl2"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bc6q4"]
+atlas = ExtResource("2_xxcha")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_jokbp"]
+size = Vector2(18, 27.75)
+
+[sub_resource type="Resource" id="Resource_kh24r"]
+script = ExtResource("5_d61ma")
+metadata/_custom_type_script = "uid://dd35navnyjmhn"
+
+[sub_resource type="Resource" id="Resource_ul7y6"]
+script = ExtResource("5_mcvl2")
+lines = Array[String](["teste 1", "teste 2", "teste 3"])
+metadata/_custom_type_script = "uid://bwphcpso7xqke"
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_interactable"]
+radius = 24.0
+
+[node name="NPC" type="Area2D" unique_id=49502928]
+script = ExtResource("1_ideak")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=190761985]
+texture = SubResource("AtlasTexture_bc6q4")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=279954727]
+position = Vector2(0, 2)
+shape = SubResource("RectangleShape2D_jokbp")
+
+[node name="InteractableComponent" type="Area2D" parent="." unique_id=841290315]
+script = ExtResource("3_interactable")
+behaviors = Array[ExtResource("4_bc6q4")]([SubResource("Resource_kh24r"), SubResource("Resource_ul7y6")])
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="InteractableComponent" unique_id=1592837461]
+position = Vector2(0, 2)
+shape = SubResource("CircleShape2D_interactable")
+
+[connection signal="input_event" from="." to="." method="_on_input_event"]

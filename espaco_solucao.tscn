@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://27r7xgw78wpt"]
+
+[ext_resource type="Script" uid="uid://xaq16loirum3" path="res://espaco_solucao.gd" id="1_ur3gh"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_jokbp"]
+size = Vector2(74, 61)
+
+[node name="EspacoSolucao" type="Area2D" unique_id=670758025]
+script = ExtResource("1_ur3gh")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=170879125]
+position = Vector2(116, 44)
+shape = SubResource("RectangleShape2D_jokbp")
+
+[node name="Label" type="Label" parent="." unique_id=1721797101]
+offset_left = 92.0
+offset_top = 18.0
+offset_right = 144.0
+offset_bottom = 67.0
+text = "AREA
+QUEST"
+metadata/_edit_use_anchors_ = true
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

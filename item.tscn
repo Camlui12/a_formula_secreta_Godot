@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://bmqwuwnm1kpk2"]
+
+[ext_resource type="Script" uid="uid://crnimi6w4cbhj" path="res://item.gd" id="1_tnite"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ttk8k"]
+
+[node name="Area2D" type="Area2D" unique_id=1832833122]
+script = ExtResource("1_tnite")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1945200585]
+shape = SubResource("RectangleShape2D_ttk8k")
+
+[node name="Label" type="Label" parent="." unique_id=549470788]
+offset_left = -18.0
+offset_top = -11.0
+offset_right = 20.0
+offset_bottom = 12.0
+text = "ITEM"
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

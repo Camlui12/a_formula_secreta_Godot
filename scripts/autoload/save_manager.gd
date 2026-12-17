@@ -3,7 +3,11 @@ extends Node
 const SAVE_PATH := "user://save.json"
 
 
-func save_game(level_path: String, position: Vector2, health: int, story_seen: bool = true) -> void:
+func save_checkpoint(level_path: String, checkpoint: String = "") -> void:
+	save_game(level_path, Vector2.ZERO, 0, true, checkpoint)
+
+
+func save_game(level_path: String, position: Vector2, health: int, story_seen: bool = true, checkpoint: String = "") -> void:
 	var file := FileAccess.open(SAVE_PATH, FileAccess.WRITE)
 	if file == null:
 		push_error("Falha ao salvar: %s" % error_string(FileAccess.get_open_error()))
@@ -14,6 +18,7 @@ func save_game(level_path: String, position: Vector2, health: int, story_seen: b
 		"y": position.y,
 		"health": health,
 		"story_seen": story_seen,
+		"checkpoint": checkpoint,
 		"timestamp": Time.get_unix_time_from_system(),
 	}))
 
@@ -33,6 +38,7 @@ func load_game() -> Dictionary:
 		"position": Vector2(float(raw.get("x", 0.0)), float(raw.get("y", 0.0))),
 		"health": int(raw.get("health", 0)),
 		"story_seen": bool(raw.get("story_seen", true)),
+		"checkpoint": str(raw.get("checkpoint", "")),
 	}
 
 

@@ -7,6 +7,16 @@ enum StartMode { NEW, RESTART, CONTINUE }
 const SETTINGS_PATH := "user://settings.cfg"
 const INTRO_SCENE := "res://scenes/levels/intro.tscn"
 const FIRST_LEVEL := "res://scenes/levels/level_1.tscn"
+const DUOMO_SCENE := "res://scenes/cutscenes/duomo.tscn"
+const HOME_SCENE := "res://scenes/levels/home_after.tscn"
+const LEVEL_2_SCENE := "res://scenes/levels/level_2.tscn"
+
+const DEMO_ENDS_AT_CHURCH := true
+const DEMO_LOCKED_SCENES: Array[String] = [DUOMO_SCENE, HOME_SCENE, LEVEL_2_SCENE]
+const DEMO_END_TEXT := "Fim da demonstração"
+const DEMO_FADE_TIME := 1.0
+const DEMO_TEXT_FADE_TIME := 0.5
+const DEMO_TEXT_HOLD_TIME := 3.0
 
 var start_mode: StartMode = StartMode.NEW
 var gameplay_active := false
@@ -20,6 +30,7 @@ var voice_enabled: bool = true
 var fullscreen: bool = false
 
 var _fade_rect: ColorRect
+var _demo_label: Label
 
 
 func _ready() -> void:
@@ -48,6 +59,9 @@ func continue_game() -> void:
 		return
 	start_mode = StartMode.CONTINUE
 	var path: String = data["level"]
+	if is_scene_locked(path):
+		start_mode = StartMode.NEW
+		path = FIRST_LEVEL
 	if not ResourceLoader.exists(path):
 		path = FIRST_LEVEL
 	await fade_to_scene(path)
@@ -64,6 +78,45 @@ func go_to_menu() -> void:
 	gameplay_active = false
 	get_tree().paused = false
 	await fade_to_scene(INTRO_SCENE, 0.5)
+
+
+func is_scene_locked(path: String) -> bool:
+	return DEMO_ENDS_AT_CHURCH and path in DEMO_LOCKED_SCENES
+
+
+func end_demo() -> void:
+	can_pause = false
+	set_gameplay_active(false)
+	get_tree().paused = false
+	MusicManager.stop_all(DEMO_FADE_TIME)
+	_fade_rect.show()
+	var tween := create_tween()
+	tween.tween_property(_fade_rect, "modulate:a", 1.0, DEMO_FADE_TIME)
+	await tween.finished
+	_demo_label.modulate.a = 0.0
+	_demo_label.show()
+	tween = create_tween()
+	tween.tween_property(_demo_label, "modulate:a", 1.0, DEMO_TEXT_FADE_TIME)
+	tween.tween_interval(DEMO_TEXT_HOLD_TIME)
+	tween.tween_property(_demo_label, "modulate:a", 0.0, DEMO_TEXT_FADE_TIME)
+	await tween.finished
+	_demo_label.hide()
+	await fade_to_scene(INTRO_SCENE, DEMO_TEXT_FADE_TIME)
+
+
+func advance_to(path: String, checkpoint: String = "", duration: float = 1.0) -> void:
+	can_pause = false
+	set_gameplay_active(false)
+	if is_scene_locked(path):
+		await end_demo()
+		return
+	if not ResourceLoader.exists(path):
+		push_warning("Cena ainda não existe: %s" % path)
+		await go_to_menu()
+		return
+	SaveManager.save_checkpoint(path, checkpoint)
+	start_mode = StartMode.NEW
+	await fade_to_scene(path, duration)
 
 
 func fade_to_scene(path: String, duration: float = 0.8) -> void:
@@ -143,6 +196,12 @@ func _build_fade() -> void:
 	_fade_rect.modulate.a = 0.0
 	_fade_rect.hide()
 	layer.add_child(_fade_rect)
+	_demo_label = UIKit.make_label(DEMO_END_TEXT)
+	_demo_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_demo_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	_demo_label.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	_demo_label.hide()
+	layer.add_child(_demo_label)
 
 
 func _ensure_input_actions() -> void:

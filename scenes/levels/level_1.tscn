@@ -8,9 +8,7 @@
 [ext_resource type="PackedScene" path="res://scenes/objects/stone.tscn" id="5_stone"]
 [ext_resource type="PackedScene" path="res://scenes/objects/npc_fugitive.tscn" id="6_npc"]
 [ext_resource type="Script" path="res://scenes/objects/dialogue_trigger.gd" id="7_trigger"]
-
-[sub_resource type="RectangleShape2D" id="Shape_dialogue2"]
-size = Vector2(32.67, 98.67)
+[ext_resource type="PackedScene" path="res://scenes/characters/mother.tscn" id="8_mother"]
 
 [sub_resource type="RectangleShape2D" id="Shape_dialogue0"]
 size = Vector2(33.33, 94)
@@ -89,10 +87,6 @@ hidden_until_near = true
 position = Vector2(1072, 976)
 hidden_until_near = true
 
-[node name="FireSurprise19" parent="Fires" unique_id=900000020 instance=ExtResource("4_fire")]
-position = Vector2(16, 1008)
-hidden_until_near = true
-
 [node name="FireSurprise20" parent="Fires" unique_id=900000021 instance=ExtResource("4_fire")]
 position = Vector2(880, 1008)
 hidden_until_near = true
@@ -140,18 +134,10 @@ position = Vector2(784, 1040)
 [node name="Dialogue0" type="Area2D" parent="DialogueTriggers" unique_id=900000034]
 position = Vector2(496, 1009)
 script = ExtResource("7_trigger")
-text = "“Niccolò! Use a cabeça!\nFaça o guarda olhar para outro lado!”"
+text = "Vizinha (da janela): “Menino! Ele vai atrás de qualquer barulho.\nFaça ele olhar para o outro lado.”"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="DialogueTriggers/Dialogue0" unique_id=900000035]
 shape = SubResource("Shape_dialogue0")
-
-[node name="Dialogue2" type="Area2D" parent="DialogueTriggers" unique_id=900000038]
-position = Vector2(1265, 942.67)
-script = ExtResource("7_trigger")
-text = "“Rápido, para dentro da igreja!\nÉ o lugar mais seguro!”"
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="DialogueTriggers/Dialogue2" unique_id=900000039]
-shape = SubResource("Shape_dialogue2")
 
 [node name="ChurchDoor" type="Area2D" parent="DialogueTriggers" unique_id=900000045]
 position = Vector2(1616, 400)
@@ -185,5 +171,12 @@ patrol_axis = 0
 patrol_range = 8.0
 investigate_wait = 5.0
 
+[node name="ChurchEntrance" type="Marker2D" parent="." unique_id=900000050]
+position = Vector2(1616, 376)
+
+[node name="Mother" parent="." unique_id=900000051 instance=ExtResource("8_mother")]
+visible = false
+position = Vector2(1616, 376)
+
 [node name="Player" parent="." unique_id=1035644401 instance=ExtResource("2_nsrm0")]
-position = Vector2(32, 1024)
+position = Vector2(80, 1024)

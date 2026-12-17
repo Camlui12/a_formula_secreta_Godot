@@ -103,6 +103,21 @@ func say_text(text: String, pitch: float = -1.0) -> void:
 	await say_lines(lines, pitch)
 
 
+func cancel() -> void:
+	if not is_dialogue_active:
+		return
+	_accepting = false
+	is_typing = false
+	set_process(false)
+	_hide_arrow()
+	_kill(_fade_tween)
+	for slot in _voices.size():
+		_fade_voice(slot, 0.05)
+	ui_dialog.hide()
+	is_dialogue_active = false
+	dialogue_finished.emit()
+
+
 func paginate_text(text: String) -> Array[String]:
 	var tokens: Array[String] = []
 	var lines := text.split("\n")

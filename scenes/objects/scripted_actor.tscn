@@ -1,0 +1,15 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/objects/scripted_actor.gd" id="1_actor"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npc_fugitivo.png" id="2_actor"]
+
+[node name="ScriptedActor" type="Node2D"]
+script = ExtResource("1_actor")
+texture = ExtResource("2_actor")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture_filter = 1
+texture = ExtResource("2_actor")
+hframes = 3
+vframes = 4
+frame = 1

@@ -90,6 +90,29 @@ func get_movement_input() -> Vector2:
 	return direction
 
 
+func face_towards(point: Vector2) -> void:
+	var offset := point - global_position
+	if offset.is_zero_approx():
+		return
+	facing_direction = offset.normalized()
+	facing_name = Facing.from_vector(offset, facing_name)
+	Facing.play(sprite, &"idle", facing_name)
+
+
+func walk_to(target: Vector2, walk_speed: float = -1.0) -> void:
+	var offset := target - global_position
+	if offset.is_zero_approx():
+		return
+	facing_direction = offset.normalized()
+	facing_name = Facing.from_vector(offset, facing_name)
+	Facing.play(sprite, &"walk", facing_name)
+	var actual_speed := walk_speed if walk_speed > 0.0 else speed
+	var tween := create_tween()
+	tween.tween_property(self, "global_position", target, offset.length() / maxf(actual_speed, 1.0))
+	await tween.finished
+	Facing.play(sprite, &"idle", facing_name)
+
+
 func get_cardinal_direction() -> String:
 	return String(facing_name)
 

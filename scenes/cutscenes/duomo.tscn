@@ -1,0 +1,213 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/cutscenes/duomo.gd" id="1_duomo"]
+[ext_resource type="PackedScene" path="res://scenes/objects/scripted_actor.tscn" id="2_actor"]
+[ext_resource type="PackedScene" path="res://scenes/characters/mother.tscn" id="3_mother"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npc_fugitivo.png" id="4_npc"]
+[ext_resource type="Texture2D" path="res://assets/sprites/young_niccolo.png" id="5_niccolo"]
+[ext_resource type="Texture2D" path="res://assets/sprites/guard.png" id="6_guard"]
+
+[node name="Duomo" type="Node2D"]
+script = ExtResource("1_duomo")
+
+[node name="World" type="Node2D" parent="."]
+
+[node name="PlaceholderArt" type="Node2D" parent="World"]
+
+[node name="Wall" type="ColorRect" parent="World/PlaceholderArt"]
+offset_right = 320.0
+offset_bottom = 58.0
+mouse_filter = 2
+color = Color(0.2, 0.18, 0.22, 1)
+
+[node name="Floor" type="ColorRect" parent="World/PlaceholderArt"]
+offset_top = 58.0
+offset_right = 320.0
+offset_bottom = 180.0
+mouse_filter = 2
+color = Color(0.33, 0.28, 0.24, 1)
+
+[node name="WindowRed" type="ColorRect" parent="World/PlaceholderArt"]
+offset_left = 70.0
+offset_top = 8.0
+offset_right = 84.0
+offset_bottom = 42.0
+mouse_filter = 2
+color = Color(0.75, 0.2, 0.2, 1)
+
+[node name="WindowBlue" type="ColorRect" parent="World/PlaceholderArt"]
+offset_left = 130.0
+offset_top = 8.0
+offset_right = 144.0
+offset_bottom = 42.0
+mouse_filter = 2
+color = Color(0.25, 0.35, 0.8, 1)
+
+[node name="WindowGold" type="ColorRect" parent="World/PlaceholderArt"]
+offset_left = 190.0
+offset_top = 8.0
+offset_right = 204.0
+offset_bottom = 42.0
+mouse_filter = 2
+color = Color(0.85, 0.7, 0.25, 1)
+
+[node name="WindowGreen" type="ColorRect" parent="World/PlaceholderArt"]
+offset_left = 250.0
+offset_top = 8.0
+offset_right = 264.0
+offset_bottom = 42.0
+mouse_filter = 2
+color = Color(0.3, 0.65, 0.4, 1)
+
+[node name="CrossVertical" type="ColorRect" parent="World/PlaceholderArt"]
+offset_left = 28.0
+offset_top = 10.0
+offset_right = 32.0
+offset_bottom = 32.0
+mouse_filter = 2
+color = Color(0.85, 0.7, 0.25, 1)
+
+[node name="CrossHorizontal" type="ColorRect" parent="World/PlaceholderArt"]
+offset_left = 22.0
+offset_top = 15.0
+offset_right = 38.0
+offset_bottom = 19.0
+mouse_filter = 2
+color = Color(0.85, 0.7, 0.25, 1)
+
+[node name="Altar" type="ColorRect" parent="World/PlaceholderArt"]
+offset_left = 8.0
+offset_top = 44.0
+offset_right = 52.0
+offset_bottom = 66.0
+mouse_filter = 2
+color = Color(0.55, 0.47, 0.35, 1)
+
+[node name="Bench1" type="ColorRect" parent="World/PlaceholderArt"]
+offset_left = 76.0
+offset_top = 72.0
+offset_right = 136.0
+offset_bottom = 77.0
+mouse_filter = 2
+color = Color(0.4, 0.26, 0.15, 1)
+
+[node name="Bench2" type="ColorRect" parent="World/PlaceholderArt"]
+offset_left = 166.0
+offset_top = 72.0
+offset_right = 226.0
+offset_bottom = 77.0
+mouse_filter = 2
+color = Color(0.4, 0.26, 0.15, 1)
+
+[node name="Bench3" type="ColorRect" parent="World/PlaceholderArt"]
+offset_left = 76.0
+offset_top = 88.0
+offset_right = 136.0
+offset_bottom = 93.0
+mouse_filter = 2
+color = Color(0.4, 0.26, 0.15, 1)
+
+[node name="Bench4" type="ColorRect" parent="World/PlaceholderArt"]
+offset_left = 166.0
+offset_top = 88.0
+offset_right = 226.0
+offset_bottom = 93.0
+mouse_filter = 2
+color = Color(0.4, 0.26, 0.15, 1)
+
+[node name="DoorFrame" type="ColorRect" parent="World/PlaceholderArt"]
+offset_left = 296.0
+offset_top = 66.0
+offset_right = 320.0
+offset_bottom = 124.0
+mouse_filter = 2
+color = Color(0.06, 0.05, 0.05, 1)
+
+[node name="Background" type="TextureRect" parent="World"]
+offset_right = 320.0
+offset_bottom = 180.0
+mouse_filter = 2
+
+[node name="Door" type="Node2D" parent="World"]
+position = Vector2(308, 124)
+
+[node name="Panel" type="ColorRect" parent="World/Door"]
+offset_left = -10.0
+offset_top = -56.0
+offset_right = 10.0
+mouse_filter = 2
+color = Color(0.42, 0.27, 0.14, 1)
+
+[node name="Bar" type="ColorRect" parent="World/Door"]
+offset_left = -10.0
+offset_top = -34.0
+offset_right = 10.0
+offset_bottom = -30.0
+mouse_filter = 2
+color = Color(0.25, 0.15, 0.08, 1)
+
+[node name="Markers" type="Node2D" parent="World"]
+
+[node name="SoldierTarget" type="Marker2D" parent="World/Markers"]
+position = Vector2(150, 106)
+
+[node name="SoldierStrike" type="Marker2D" parent="World/Markers"]
+position = Vector2(116, 106)
+
+[node name="NiccoloGuardSpot" type="Marker2D" parent="World/Markers"]
+position = Vector2(88, 106)
+
+[node name="Actors" type="Node2D" parent="World"]
+
+[node name="Faithful" type="Node2D" parent="World/Actors"]
+
+[node name="Faithful1" parent="World/Actors/Faithful" instance=ExtResource("2_actor")]
+position = Vector2(92, 64)
+texture = ExtResource("4_npc")
+tint = Color(0.6, 0.6, 0.65, 1)
+facing = &"up"
+
+[node name="Faithful2" parent="World/Actors/Faithful" instance=ExtResource("2_actor")]
+position = Vector2(120, 64)
+texture = ExtResource("4_npc")
+tint = Color(0.55, 0.5, 0.45, 1)
+facing = &"up"
+
+[node name="Faithful3" parent="World/Actors/Faithful" instance=ExtResource("2_actor")]
+position = Vector2(182, 80)
+texture = ExtResource("4_npc")
+tint = Color(0.6, 0.55, 0.6, 1)
+facing = &"up"
+
+[node name="Faithful4" parent="World/Actors/Faithful" instance=ExtResource("2_actor")]
+position = Vector2(210, 80)
+texture = ExtResource("4_npc")
+tint = Color(0.5, 0.55, 0.6, 1)
+facing = &"up"
+
+[node name="Mother" parent="World/Actors" instance=ExtResource("3_mother")]
+position = Vector2(40, 98)
+
+[node name="Sibling1" parent="World/Actors" instance=ExtResource("2_actor")]
+position = Vector2(24, 108)
+scale = Vector2(0.75, 0.75)
+texture = ExtResource("4_npc")
+tint = Color(0.8, 0.9, 1, 1)
+
+[node name="Sibling2" parent="World/Actors" instance=ExtResource("2_actor")]
+position = Vector2(50, 110)
+scale = Vector2(0.75, 0.75)
+texture = ExtResource("4_npc")
+tint = Color(1, 0.95, 0.75, 1)
+
+[node name="Niccolo" parent="World/Actors" instance=ExtResource("2_actor")]
+position = Vector2(64, 100)
+texture = ExtResource("5_niccolo")
+
+[node name="Soldier" parent="World/Actors" instance=ExtResource("2_actor")]
+position = Vector2(300, 106)
+texture = ExtResource("6_guard")
+facing = &"left"
+
+[node name="Sfx" type="AudioStreamPlayer" parent="."]
+bus = &"SFX"

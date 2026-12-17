@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://c8tdu25me8gkw"]
+
+[ext_resource type="PackedScene" uid="uid://ba1o1sone1nj6" path="res://scenes/ui/canvas_layer.tscn" id="1_48fp3"]
+[ext_resource type="PackedScene" uid="uid://ce08buc0fvmiw" path="res://scenes/characters/npc.tscn" id="1_586mx"]
+[ext_resource type="PackedScene" uid="uid://dfph4hbjysf3r" path="res://scenes/characters/player.tscn" id="2_j3k0n"]
+[ext_resource type="PackedScene" uid="uid://27r7xgw78wpt" path="res://scenes/objects/espaco_solucao.tscn" id="3_a4is1"]
+[ext_resource type="PackedScene" uid="uid://bmqwuwnm1kpk2" path="res://scenes/objects/item.tscn" id="3_j3k0n"]
+
+[node name="NPC Teste" type="Node2D" unique_id=2046518740]
+
+[node name="NPC" parent="." unique_id=509615302 instance=ExtResource("1_586mx")]
+
+[node name="Player" parent="." unique_id=1035644401 instance=ExtResource("2_j3k0n")]
+position = Vector2(1, 48)
+
+[node name="EspacoSolucao" parent="." unique_id=670758025 instance=ExtResource("3_a4is1")]
+
+[node name="Area2D" parent="." unique_id=1832833122 instance=ExtResource("3_j3k0n")]
+position = Vector2(-64, 19)
+
+[node name="CanvasLayer" parent="." unique_id=651733002 instance=ExtResource("1_48fp3")]

@@ -3,7 +3,6 @@ extends Node2D
 
 const STONE_SCENE := preload("res://scenes/objects/stone.tscn")
 
-@export var collect_radius: float = 40.0
 @export var max_throw_distance: float = 200.0
 @export var throw_speed: float = 280.0
 @export var throw_cooldown: float = 0.4
@@ -16,8 +15,6 @@ const STONE_SCENE := preload("res://scenes/objects/stone.tscn")
 var _aiming := false
 var _aim_end := Vector2.ZERO
 var _cooldown := 0.0
-var _scan_timer := 0.0
-var _nearest: Stone
 var _query := PhysicsRayQueryParameters2D.new()
 
 
@@ -30,9 +27,7 @@ func _ready() -> void:
 func _unhandled_input(event: InputEvent) -> void:
 	if _player.frozen:
 		return
-	if event.is_action_pressed(&"interact"):
-		_try_collect()
-	elif event.is_action_pressed(&"throw"):
+	if event.is_action_pressed(&"throw"):
 		if _player.stones_carried > 0:
 			_set_aiming(true)
 	elif event.is_action_released(&"throw"):
@@ -43,23 +38,11 @@ func _unhandled_input(event: InputEvent) -> void:
 func _physics_process(delta: float) -> void:
 	_cooldown = maxf(0.0, _cooldown - delta)
 
-	_scan_timer -= delta
-	if _scan_timer <= 0.0:
-		_scan_timer = 0.1
-		_refresh_nearest()
-
 	if _aiming:
 		if _player.frozen:
 			_set_aiming(false)
 		else:
 			_update_aim()
-
-
-func _try_collect() -> void:
-	_refresh_nearest()
-	if _nearest != null and _player.collect_stone():
-		_nearest.collect()
-		_nearest = null
 
 
 func _release_throw() -> void:
@@ -101,23 +84,6 @@ func _update_aim() -> void:
 	if not end.is_equal_approx(_aim_end):
 		_aim_end = end
 		queue_redraw()
-
-
-func _refresh_nearest() -> void:
-	var best: Stone = null
-	var best_dist := collect_radius * collect_radius
-	for node in get_tree().get_nodes_in_group(&"ground_stones"):
-		var dist := _player.global_position.distance_squared_to((node as Node2D).global_position)
-		if dist <= best_dist:
-			best_dist = dist
-			best = node as Stone
-	if best == _nearest:
-		return
-	if is_instance_valid(_nearest):
-		_nearest.show_prompt(false)
-	_nearest = best
-	if _nearest != null:
-		_nearest.show_prompt(true)
 
 
 func _draw() -> void:

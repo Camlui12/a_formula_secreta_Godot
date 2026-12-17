@@ -168,6 +168,9 @@ animations = [{
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_f6jof"]
 size = Vector2(15, 25.21875)
 
+[sub_resource type="CircleShape2D" id="CircleShape2D_interact"]
+radius = 24.0
+
 [sub_resource type="AtlasTexture" id="AtlasTexture_6eyoc"]
 atlas = ExtResource("6_kqtwu")
 region = Rect2(28, 0, 14, 12)
@@ -207,7 +210,7 @@ animations = [{
 "speed": 0.0
 }]
 
-[node name="Player" type="CharacterBody2D" unique_id=1035644401 groups=["player"]]
+[node name="Player" type="CharacterBody2D" unique_id=1035644401 groups=["Player", "player"]]
 script = ExtResource("1_onrkg")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1319964094]
@@ -236,6 +239,12 @@ script = ExtResource("7_hurt")
 
 [node name="StoneThrower" type="Node2D" parent="." unique_id=1840562212]
 script = ExtResource("8_thrower")
+
+[node name="InteractionArea" type="Area2D" parent="." unique_id=1428571903]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="InteractionArea" unique_id=1957283401]
+position = Vector2(0.5, 1.5)
+shape = SubResource("CircleShape2D_interact")
 
 [node name="HUD" type="CanvasLayer" parent="." unique_id=1750310463]
 script = ExtResource("6_6eyoc")

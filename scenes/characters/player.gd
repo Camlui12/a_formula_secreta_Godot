@@ -28,18 +28,21 @@ var speed_multiplier: float = 1.0
 var is_invulnerable := false
 var is_dead := false
 var frozen := false
+var tem_item_da_quest := false
 
 var knockback_direction := Vector2.ZERO
 var slow_after_knockback := false
 
 @onready var sprite: AnimatedSprite2D = $AnimatedSprite2D
 @onready var state_machine: StateMachine = $StateMachine
+@onready var interaction_area: Area2D = $InteractionArea
 
 var _invulnerability_timer: Timer
 var _slow_timer: Timer
 var _flash_tween: Tween
 var _nudge_direction := Vector2.ZERO
 var _nudge_elapsed := 0.0
+var _interaction_target: InteractableComponent
 
 
 func _ready() -> void:
@@ -51,7 +54,16 @@ func _ready() -> void:
 	_slow_timer = _make_timer(func(): speed_multiplier = 1.0)
 
 
+func _unhandled_input(event: InputEvent) -> void:
+	if frozen or not event.is_action_pressed(&"interact"):
+		return
+	_refresh_interaction_target()
+	if is_instance_valid(_interaction_target):
+		_interaction_target.interact(self)
+
+
 func _physics_process(delta: float) -> void:
+	_refresh_interaction_target()
 	if _nudge_direction == Vector2.ZERO:
 		return
 	var from := _nudge_offset(_nudge_elapsed)
@@ -111,6 +123,29 @@ func walk_to(target: Vector2, walk_speed: float = -1.0) -> void:
 	tween.tween_property(self, "global_position", target, offset.length() / maxf(actual_speed, 1.0))
 	await tween.finished
 	Facing.play(sprite, &"idle", facing_name)
+
+
+func _refresh_interaction_target() -> void:
+	var nearest := _find_nearest_interactable()
+	if is_instance_valid(_interaction_target) and _interaction_target != nearest:
+		_interaction_target.hide_prompt()
+	_interaction_target = nearest
+	if nearest != null:
+		nearest.show_prompt(self)
+
+
+func _find_nearest_interactable() -> InteractableComponent:
+	var nearest: InteractableComponent = null
+	var nearest_distance := INF
+	for area in interaction_area.get_overlapping_areas():
+		var candidate := area as InteractableComponent
+		if candidate == null or not candidate.can_interact(self):
+			continue
+		var distance := global_position.distance_squared_to(candidate.global_position)
+		if distance < nearest_distance:
+			nearest_distance = distance
+			nearest = candidate
+	return nearest
 
 
 func get_cardinal_direction() -> String:

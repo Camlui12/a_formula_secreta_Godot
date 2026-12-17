@@ -1,0 +1,37 @@
+[gd_scene format=3 uid="uid://bmqwuwnm1kpk2"]
+
+[ext_resource type="Script" uid="uid://crnimi6w4cbhj" path="res://scenes/objects/item.gd" id="1_tnite"]
+[ext_resource type="Script" uid="uid://cu7yps57xqnk4" path="res://scripts/NPC/Interaction/Components/InteractableComponent.gd" id="i_component"]
+[ext_resource type="Script" uid="uid://22hsw7sfg3py" path="res://scripts/NPC/Interaction/InteractionBehavior.gd" id="i_base"]
+[ext_resource type="Script" path="res://scripts/NPC/Interaction/Behaviors/TargetActionBehavior.gd" id="i_action"]
+
+[sub_resource type="Resource" id="Resource_interact"]
+script = ExtResource("i_action")
+tag_acao = "Pegar"
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_interactable"]
+radius = 16.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ttk8k"]
+
+[node name="Area2D" type="Area2D" unique_id=1832833122]
+script = ExtResource("1_tnite")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1945200585]
+shape = SubResource("RectangleShape2D_ttk8k")
+
+[node name="Label" type="Label" parent="." unique_id=549470788]
+offset_left = -18.0
+offset_top = -11.0
+offset_right = 20.0
+offset_bottom = 12.0
+text = "ITEM"
+
+[node name="InteractableComponent" type="Area2D" parent="."]
+script = ExtResource("i_component")
+behaviors = Array[ExtResource("i_base")]([SubResource("Resource_interact")])
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="InteractableComponent"]
+shape = SubResource("CircleShape2D_interactable")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

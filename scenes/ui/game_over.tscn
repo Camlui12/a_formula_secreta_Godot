@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://dcnpj5w5mxcro"]
 
-[ext_resource type="Script" uid="uid://ovulw4vq8vf" path="res://scenes/ui/game_over.gd" id="1_60xr3"]
+[ext_resource type="Script" uid="uid://cnjcwp786mjvl" path="res://scenes/ui/game_over.gd" id="1_60xr3"]
 
 [sub_resource type="Animation" id="Animation_fu4wh"]
 resource_name = "fade_in"

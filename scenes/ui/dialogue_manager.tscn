@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://7moeadfjjlhw"]
 
-[ext_resource type="Script" uid="uid://corla3xqnkxnl" path="res://scenes/ui/dialogue_manager.gd" id="1_bni6i"]
+[ext_resource type="Script" uid="uid://1p3jsiur4511" path="res://scenes/ui/dialogue_manager.gd" id="1_bni6i"]
 [ext_resource type="Texture2D" uid="uid://bfc45hdjhu04k" path="res://assets/sprites/ui_box_narrator.png" id="2_s662a"]
 [ext_resource type="FontFile" uid="uid://ctul6kov1n72r" path="res://assets/fonts/Silver.ttf" id="3_ga2qy"]
 

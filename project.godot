@@ -20,11 +20,11 @@ config/icon="res://icon.svg"
 SaveManager="*res://scripts/autoload/save_manager.gd"
 MusicManager="*res://scripts/autoload/music_manager.gd"
 GameManager="*res://scripts/autoload/game_manager.gd"
-DialogueManager="*uid://7moeadfjjlhw"
+DialogueManager="*res://scenes/ui/dialogue_manager.tscn"
 GameOver="*res://scenes/ui/game_over.tscn"
 PauseMenu="*res://scripts/autoload/pause_menu.gd"
-QuestManager="*uid://cbxme3ter5ec"
-EventBus="*uid://cge5ixyhtit6t"
+QuestManager="*res://scripts/Quests/questManager.gd"
+EventBus="*res://scripts/Debug/EventBus.gd"
 
 [display]
 

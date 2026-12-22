@@ -1,12 +1,12 @@
 [gd_scene format=3 uid="uid://dh70bl1n6heql"]
 
-[ext_resource type="Script" uid="uid://cjdo10en816so" path="res://scenes/characters/guard.gd" id="1_vnjgc"]
+[ext_resource type="Script" uid="uid://crq0na1cmo5xg" path="res://scenes/characters/guard.gd" id="1_vnjgc"]
 [ext_resource type="Texture2D" uid="uid://btmmxuxj1bhfq" path="res://assets/sprites/guard.png" id="2_vnjgc"]
 [ext_resource type="Texture2D" uid="uid://cs3kc4sfswqv7" path="res://assets/sprites/guard_vision.png" id="3_7d305"]
 [ext_resource type="Script" uid="uid://b65dlwqoleykg" path="res://scripts/State Machine/state_machine.gd" id="4_87b4h"]
-[ext_resource type="Script" uid="uid://bsgxyktn0jxyb" path="res://scenes/characters/States/patrol.gd" id="5_y122a"]
-[ext_resource type="Script" uid="uid://clvsbafps3xqf" path="res://scenes/characters/States/wait.gd" id="6_tawn2"]
-[ext_resource type="Script" uid="uid://bikovmbmmjv2" path="res://scenes/characters/States/capture.gd" id="7_aissc"]
+[ext_resource type="Script" uid="uid://baok1012dhmim" path="res://scenes/characters/States/patrol.gd" id="5_y122a"]
+[ext_resource type="Script" uid="uid://dtis8jp4e3lk6" path="res://scenes/characters/States/wait.gd" id="6_tawn2"]
+[ext_resource type="Script" uid="uid://c7r1plu4ij32u" path="res://scenes/characters/States/capture.gd" id="7_aissc"]
 [ext_resource type="Script" path="res://scenes/characters/States/investigate.gd" id="8_invest"]
 [ext_resource type="Script" path="res://scenes/characters/States/return_state.gd" id="9_return"]
 

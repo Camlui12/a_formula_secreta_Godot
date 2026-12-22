@@ -10,118 +10,817 @@
 [node name="Duomo" type="Node2D"]
 script = ExtResource("1_duomo")
 
+[node name="Dimming" type="CanvasModulate" parent="."]
+color = Color(0.86, 0.82, 0.8, 1)
+
 [node name="World" type="Node2D" parent="."]
 
 [node name="PlaceholderArt" type="Node2D" parent="World"]
 
-[node name="Wall" type="ColorRect" parent="World/PlaceholderArt"]
-offset_right = 320.0
-offset_bottom = 58.0
+[node name="Void" type="ColorRect" parent="World/PlaceholderArt"]
+offset_left = 0
+offset_top = 0
+offset_right = 320
+offset_bottom = 180
 mouse_filter = 2
-color = Color(0.2, 0.18, 0.22, 1)
+color = Color(0.09, 0.08, 0.09, 1)
 
-[node name="Floor" type="ColorRect" parent="World/PlaceholderArt"]
-offset_top = 58.0
-offset_right = 320.0
-offset_bottom = 180.0
+[node name="Vault" type="ColorRect" parent="World/PlaceholderArt"]
+offset_left = 0
+offset_top = 0
+offset_right = 320
+offset_bottom = 180
 mouse_filter = 2
-color = Color(0.33, 0.28, 0.24, 1)
+color = Color(0.11, 0.1, 0.1, 1)
 
-[node name="WindowRed" type="ColorRect" parent="World/PlaceholderArt"]
-offset_left = 70.0
-offset_top = 8.0
-offset_right = 84.0
-offset_bottom = 42.0
+[node name="Ambulatory" type="ColorRect" parent="World/PlaceholderArt"]
+offset_left = 0
+offset_top = 20
+offset_right = 320
+offset_bottom = 180
 mouse_filter = 2
-color = Color(0.75, 0.2, 0.2, 1)
+color = Color(0.08, 0.07, 0.07, 1)
 
-[node name="WindowBlue" type="ColorRect" parent="World/PlaceholderArt"]
-offset_left = 130.0
-offset_top = 8.0
-offset_right = 144.0
-offset_bottom = 42.0
+[node name="AmbulatoryFloor" type="Polygon2D" parent="World/PlaceholderArt"]
+color = Color(0.15, 0.13, 0.12, 1)
+polygon = PackedVector2Array(370, 124, 368.2, 131.8, 362.8, 139.5, 354, 147, 341.9, 154, 326.6, 160.5, 308.5, 166.4, 287.8, 171.6, 265, 176, 240.4, 179.4, 214.4, 182, 187.4, 183.5, 160, 184, 132.6, 183.5, 105.6, 182, 79.6, 179.4, 55, 176, 32.2, 171.6, 11.5, 166.4, -6.6, 160.5, -21.9, 154, -34, 147, -42.8, 139.5, -48.2, 131.8, -50, 124, -48.2, 116.2, -42.8, 108.5, -34, 101, -21.9, 94, -6.6, 87.5, 11.5, 81.6, 32.2, 76.4, 55, 72, 79.6, 68.6, 105.6, 66, 132.6, 64.5, 160, 64, 187.4, 64.5, 214.4, 66, 240.4, 68.6, 265, 72, 287.8, 76.4, 308.5, 81.6, 326.6, 87.5, 341.9, 94, 354, 101, 362.8, 108.5, 368.2, 116.2)
+
+[node name="Presbytery" type="Node2D" parent="World/PlaceholderArt"]
+
+[node name="BackWall" type="ColorRect" parent="World/PlaceholderArt/Presbytery"]
+offset_left = 112
+offset_top = 14
+offset_right = 208
+offset_bottom = 88
 mouse_filter = 2
-color = Color(0.25, 0.35, 0.8, 1)
+color = Color(0.2, 0.15, 0.12, 1)
 
-[node name="WindowGold" type="ColorRect" parent="World/PlaceholderArt"]
-offset_left = 190.0
-offset_top = 8.0
-offset_right = 204.0
-offset_bottom = 42.0
+[node name="CandleLight" type="Polygon2D" parent="World/PlaceholderArt/Presbytery"]
+color = Color(1, 0.62, 0.25, 0.1)
+polygon = PackedVector2Array(194, 50, 193.7, 52.9, 192.8, 55.7, 191.4, 58.4, 189.4, 61, 187, 63.4, 184, 65.6, 180.7, 67.5, 177, 69.1, 173, 70.3, 168.8, 71.3, 164.4, 71.8, 160, 72, 155.6, 71.8, 151.2, 71.3, 147, 70.3, 143, 69.1, 139.3, 67.5, 136, 65.6, 133, 63.4, 130.6, 61, 128.6, 58.4, 127.2, 55.7, 126.3, 52.9, 126, 50, 126.3, 47.1, 127.2, 44.3, 128.6, 41.6, 130.6, 39, 133, 36.6, 136, 34.4, 139.3, 32.5, 143, 30.9, 147, 29.7, 151.2, 28.7, 155.6, 28.2, 160, 28, 164.4, 28.2, 168.8, 28.7, 173, 29.7, 177, 30.9, 180.7, 32.5, 184, 34.4, 187, 36.6, 189.4, 39, 191.4, 41.6, 192.8, 44.3, 193.7, 47.1)
+
+[node name="Platform" type="ColorRect" parent="World/PlaceholderArt/Presbytery"]
+offset_left = 116
+offset_top = 56
+offset_right = 204
+offset_bottom = 62
 mouse_filter = 2
-color = Color(0.85, 0.7, 0.25, 1)
+color = Color(0.29, 0.24, 0.2, 1)
 
-[node name="WindowGreen" type="ColorRect" parent="World/PlaceholderArt"]
-offset_left = 250.0
-offset_top = 8.0
-offset_right = 264.0
-offset_bottom = 42.0
+[node name="Step1" type="ColorRect" parent="World/PlaceholderArt/Presbytery"]
+offset_left = 134
+offset_top = 62
+offset_right = 186
+offset_bottom = 66.8
 mouse_filter = 2
-color = Color(0.3, 0.65, 0.4, 1)
+color = Color(0.34, 0.29, 0.24, 1)
 
-[node name="CrossVertical" type="ColorRect" parent="World/PlaceholderArt"]
-offset_left = 28.0
-offset_top = 10.0
-offset_right = 32.0
-offset_bottom = 32.0
+[node name="Step1Edge" type="ColorRect" parent="World/PlaceholderArt/Presbytery"]
+offset_left = 134
+offset_top = 62
+offset_right = 186
+offset_bottom = 63
 mouse_filter = 2
-color = Color(0.85, 0.7, 0.25, 1)
+color = Color(0.44, 0.38, 0.31, 1)
 
-[node name="CrossHorizontal" type="ColorRect" parent="World/PlaceholderArt"]
-offset_left = 22.0
-offset_top = 15.0
-offset_right = 38.0
-offset_bottom = 19.0
+[node name="Step2" type="ColorRect" parent="World/PlaceholderArt/Presbytery"]
+offset_left = 129
+offset_top = 66.8
+offset_right = 191
+offset_bottom = 71.6
 mouse_filter = 2
-color = Color(0.85, 0.7, 0.25, 1)
+color = Color(0.34, 0.29, 0.24, 1)
 
-[node name="Altar" type="ColorRect" parent="World/PlaceholderArt"]
-offset_left = 8.0
-offset_top = 44.0
-offset_right = 52.0
-offset_bottom = 66.0
+[node name="Step2Edge" type="ColorRect" parent="World/PlaceholderArt/Presbytery"]
+offset_left = 129
+offset_top = 66.8
+offset_right = 191
+offset_bottom = 67.8
 mouse_filter = 2
-color = Color(0.55, 0.47, 0.35, 1)
+color = Color(0.44, 0.38, 0.31, 1)
 
-[node name="Bench1" type="ColorRect" parent="World/PlaceholderArt"]
-offset_left = 76.0
-offset_top = 72.0
-offset_right = 136.0
-offset_bottom = 77.0
+[node name="Step3" type="ColorRect" parent="World/PlaceholderArt/Presbytery"]
+offset_left = 124
+offset_top = 71.6
+offset_right = 196
+offset_bottom = 76.4
 mouse_filter = 2
-color = Color(0.4, 0.26, 0.15, 1)
+color = Color(0.34, 0.29, 0.24, 1)
 
-[node name="Bench2" type="ColorRect" parent="World/PlaceholderArt"]
-offset_left = 166.0
-offset_top = 72.0
-offset_right = 226.0
-offset_bottom = 77.0
+[node name="Step3Edge" type="ColorRect" parent="World/PlaceholderArt/Presbytery"]
+offset_left = 124
+offset_top = 71.6
+offset_right = 196
+offset_bottom = 72.6
 mouse_filter = 2
-color = Color(0.4, 0.26, 0.15, 1)
+color = Color(0.44, 0.38, 0.31, 1)
 
-[node name="Bench3" type="ColorRect" parent="World/PlaceholderArt"]
-offset_left = 76.0
-offset_top = 88.0
-offset_right = 136.0
-offset_bottom = 93.0
+[node name="Step4" type="ColorRect" parent="World/PlaceholderArt/Presbytery"]
+offset_left = 119
+offset_top = 76.4
+offset_right = 201
+offset_bottom = 81.2
 mouse_filter = 2
-color = Color(0.4, 0.26, 0.15, 1)
+color = Color(0.34, 0.29, 0.24, 1)
 
-[node name="Bench4" type="ColorRect" parent="World/PlaceholderArt"]
-offset_left = 166.0
-offset_top = 88.0
-offset_right = 226.0
-offset_bottom = 93.0
+[node name="Step4Edge" type="ColorRect" parent="World/PlaceholderArt/Presbytery"]
+offset_left = 119
+offset_top = 76.4
+offset_right = 201
+offset_bottom = 77.4
 mouse_filter = 2
-color = Color(0.4, 0.26, 0.15, 1)
+color = Color(0.44, 0.38, 0.31, 1)
 
-[node name="DoorFrame" type="ColorRect" parent="World/PlaceholderArt"]
-offset_left = 296.0
-offset_top = 66.0
-offset_right = 320.0
-offset_bottom = 124.0
+[node name="Step5" type="ColorRect" parent="World/PlaceholderArt/Presbytery"]
+offset_left = 114
+offset_top = 81.2
+offset_right = 206
+offset_bottom = 86
+mouse_filter = 2
+color = Color(0.34, 0.29, 0.24, 1)
+
+[node name="Step5Edge" type="ColorRect" parent="World/PlaceholderArt/Presbytery"]
+offset_left = 114
+offset_top = 81.2
+offset_right = 206
+offset_bottom = 82.2
+mouse_filter = 2
+color = Color(0.44, 0.38, 0.31, 1)
+
+[node name="Altar" type="ColorRect" parent="World/PlaceholderArt/Presbytery"]
+offset_left = 148
+offset_top = 47
+offset_right = 172
+offset_bottom = 60
+mouse_filter = 2
+color = Color(0.46, 0.39, 0.31, 1)
+
+[node name="AltarCloth" type="ColorRect" parent="World/PlaceholderArt/Presbytery"]
+offset_left = 147
+offset_top = 46
+offset_right = 173
+offset_bottom = 49
+mouse_filter = 2
+color = Color(0.72, 0.68, 0.6, 1)
+
+[node name="AltarFront" type="ColorRect" parent="World/PlaceholderArt/Presbytery"]
+offset_left = 152
+offset_top = 51
+offset_right = 168
+offset_bottom = 58
+mouse_filter = 2
+color = Color(0.38, 0.32, 0.26, 1)
+
+[node name="CrossVertical" type="ColorRect" parent="World/PlaceholderArt/Presbytery"]
+offset_left = 159
+offset_top = 33
+offset_right = 161
+offset_bottom = 46
+mouse_filter = 2
+color = Color(0.62, 0.52, 0.28, 1)
+
+[node name="CrossHorizontal" type="ColorRect" parent="World/PlaceholderArt/Presbytery"]
+offset_left = 156
+offset_top = 36
+offset_right = 164
+offset_bottom = 38
+mouse_filter = 2
+color = Color(0.62, 0.52, 0.28, 1)
+
+[node name="CentralFloor" type="Polygon2D" parent="World/PlaceholderArt"]
+color = Color(0.25, 0.22, 0.19, 1)
+polygon = PackedVector2Array(300, 124, 298.8, 129.2, 295.2, 134.4, 289.3, 139.3, 281.2, 144, 271.1, 148.4, 259, 152.3, 245.2, 155.7, 230, 158.6, 213.6, 161, 196.2, 162.6, 178.3, 163.7, 160, 164, 141.7, 163.7, 123.8, 162.6, 106.4, 161, 90, 158.6, 74.8, 155.7, 61, 152.3, 48.9, 148.4, 38.8, 144, 30.7, 139.3, 24.8, 134.4, 21.2, 129.2, 20, 124, 21.2, 118.8, 24.8, 113.6, 30.7, 108.7, 38.8, 104, 48.9, 99.6, 61, 95.7, 74.8, 92.3, 90, 89.4, 106.4, 87, 123.8, 85.4, 141.7, 84.3, 160, 84, 178.3, 84.3, 196.2, 85.4, 213.6, 87, 230, 89.4, 245.2, 92.3, 259, 95.7, 271.1, 99.6, 281.2, 104, 289.3, 108.7, 295.2, 113.6, 298.8, 118.8)
+
+[node name="CentralFloorInset" type="Polygon2D" parent="World/PlaceholderArt"]
+color = Color(0.27, 0.24, 0.21, 1)
+polygon = PackedVector2Array(270, 128, 269.1, 131.7, 266.3, 135.2, 261.6, 138.7, 255.3, 142, 247.3, 145, 237.8, 147.8, 227, 150.2, 215, 152.2, 202.1, 153.9, 188.5, 155, 174.4, 155.8, 160, 156, 145.6, 155.8, 131.5, 155, 117.9, 153.9, 105, 152.2, 93, 150.2, 82.2, 147.8, 72.7, 145, 64.7, 142, 58.4, 138.7, 53.7, 135.2, 50.9, 131.7, 50, 128, 50.9, 124.3, 53.7, 120.8, 58.4, 117.3, 64.7, 114, 72.7, 111, 82.2, 108.2, 93, 105.8, 105, 103.8, 117.9, 102.1, 131.5, 101, 145.6, 100.2, 160, 100, 174.4, 100.2, 188.5, 101, 202.1, 102.1, 215, 103.8, 227, 105.8, 237.8, 108.2, 247.3, 111, 255.3, 114, 261.6, 117.3, 266.3, 120.8, 269.1, 124.3)
+
+[node name="Drum" type="Polygon2D" parent="World/PlaceholderArt"]
+color = Color(0.24, 0.21, 0.19, 1)
+polygon = PackedVector2Array(-10, -23.9, 0, -20, 10, -16.4, 20, -13, 30, -9.8, 40, -6.9, 50, -4.2, 60, -1.7, 70, 0.5, 80, 2.5, 90, 4.3, 100, 5.8, 110, 7.1, 120, 8.1, 130, 8.9, 140, 9.5, 150, 9.9, 160, 10, 170, 9.9, 180, 9.5, 190, 8.9, 200, 8.1, 210, 7.1, 220, 5.8, 230, 4.3, 240, 2.5, 250, 0.5, 260, -1.7, 270, -4.2, 280, -6.9, 290, -9.8, 300, -13, 310, -16.4, 320, -20, 330, -23.9, 330, 60, 315, 38.8, 310.5, 38.9, 306.2, 39.5, 302.2, 40.6, 298.7, 42.3, 295.9, 44.3, 293.8, 46.7, 292.4, 49.3, 292, 52, 292, 52, 291.6, 48.7, 290.2, 45.5, 288.1, 42.5, 285.3, 39.9, 281.8, 37.7, 277.8, 35.9, 273.5, 34.7, 269, 34.1, 264.5, 34, 260.2, 34.6, 256.2, 35.6, 252.7, 37.2, 249.9, 39.1, 247.8, 41.4, 246.4, 43.9, 246, 46.5, 246, 46.5, 245.6, 43.6, 244.3, 40.7, 242.3, 38.1, 239.6, 35.8, 236.2, 33.8, 232.4, 32.4, 228.3, 31.4, 224, 31, 219.7, 31.2, 215.6, 31.9, 211.8, 33.1, 208.4, 34.8, 205.7, 36.9, 203.7, 39.2, 202.4, 41.8, 202, 44.6, 202, 44.6, 201.2, 38.7, 198.8, 33, 194.9, 27.8, 189.7, 23.2, 183.3, 19.4, 176.1, 16.6, 168.2, 14.9, 160, 14.3, 151.8, 14.9, 143.9, 16.6, 136.7, 19.4, 130.3, 23.2, 125.1, 27.8, 121.2, 33, 118.8, 38.7, 118, 44.6, 118, 44.6, 117.6, 41.8, 116.3, 39.2, 114.3, 36.9, 111.6, 34.8, 108.2, 33.1, 104.4, 31.9, 100.3, 31.2, 96, 31, 91.7, 31.4, 87.6, 32.4, 83.8, 33.8, 80.4, 35.8, 77.7, 38.1, 75.7, 40.7, 74.4, 43.6, 74, 46.5, 74, 46.5, 73.6, 43.9, 72.2, 41.4, 70.1, 39.1, 67.3, 37.2, 63.8, 35.6, 59.8, 34.6, 55.5, 34, 51, 34.1, 46.5, 34.7, 42.2, 35.9, 38.2, 37.7, 34.7, 39.9, 31.9, 42.5, 29.8, 45.5, 28.4, 48.7, 28, 52, 28, 52, 27.6, 49.3, 26.2, 46.7, 24.1, 44.3, 21.3, 42.3, 17.8, 40.6, 13.8, 39.5, 9.5, 38.9, 5, 38.8, -10, 60)
+
+[node name="Cornice" type="Line2D" parent="World/PlaceholderArt"]
+points = PackedVector2Array(-10, -23.9, 0, -20, 10, -16.4, 20, -13, 30, -9.8, 40, -6.9, 50, -4.2, 60, -1.7, 70, 0.5, 80, 2.5, 90, 4.3, 100, 5.8, 110, 7.1, 120, 8.1, 130, 8.9, 140, 9.5, 150, 9.9, 160, 10, 170, 9.9, 180, 9.5, 190, 8.9, 200, 8.1, 210, 7.1, 220, 5.8, 230, 4.3, 240, 2.5, 250, 0.5, 260, -1.7, 270, -4.2, 280, -6.9, 290, -9.8, 300, -13, 310, -16.4, 320, -20, 330, -23.9)
+width = 2
+default_color = Color(0.32, 0.28, 0.25, 1)
+
+[node name="Windows" type="Node2D" parent="World/PlaceholderArt"]
+
+[node name="Window1" type="ColorRect" parent="World/PlaceholderArt/Windows"]
+offset_left = 49
+offset_top = 5.1
+offset_right = 53
+offset_bottom = 14.1
+mouse_filter = 2
+color = Color(0.42, 0.45, 0.5, 1)
+
+[node name="Shaft1" type="Polygon2D" parent="World/PlaceholderArt/Windows"]
+color = Color(0.6, 0.65, 0.75, 0.05)
+polygon = PackedVector2Array(49, 14.1, 53, 14.1, 87, 75.1, 67, 75.1)
+
+[node name="Window2" type="ColorRect" parent="World/PlaceholderArt/Windows"]
+offset_left = 94
+offset_top = 14.2
+offset_right = 98
+offset_bottom = 23.2
+mouse_filter = 2
+color = Color(0.42, 0.45, 0.5, 1)
+
+[node name="Shaft2" type="Polygon2D" parent="World/PlaceholderArt/Windows"]
+color = Color(0.6, 0.65, 0.75, 0.05)
+polygon = PackedVector2Array(94, 23.2, 98, 23.2, 132, 84.2, 112, 84.2)
+
+[node name="Window3" type="ColorRect" parent="World/PlaceholderArt/Windows"]
+offset_left = 222
+offset_top = 14.2
+offset_right = 226
+offset_bottom = 23.2
+mouse_filter = 2
+color = Color(0.42, 0.45, 0.5, 1)
+
+[node name="Shaft3" type="Polygon2D" parent="World/PlaceholderArt/Windows"]
+color = Color(0.6, 0.65, 0.75, 0.05)
+polygon = PackedVector2Array(222, 23.2, 226, 23.2, 208, 84.2, 188, 84.2)
+
+[node name="Window4" type="ColorRect" parent="World/PlaceholderArt/Windows"]
+offset_left = 267
+offset_top = 5.1
+offset_right = 271
+offset_bottom = 14.1
+mouse_filter = 2
+color = Color(0.42, 0.45, 0.5, 1)
+
+[node name="Shaft4" type="Polygon2D" parent="World/PlaceholderArt/Windows"]
+color = Color(0.6, 0.65, 0.75, 0.05)
+polygon = PackedVector2Array(267, 14.1, 271, 14.1, 253, 75.1, 233, 75.1)
+
+[node name="Arcade" type="Node2D" parent="World/PlaceholderArt"]
+
+[node name="Arch28" type="Line2D" parent="World/PlaceholderArt/Arcade"]
+points = PackedVector2Array(28, 52, 28.4, 48.7, 29.8, 45.5, 31.9, 42.5, 34.7, 39.9, 38.2, 37.7, 42.2, 35.9, 46.5, 34.7, 51, 34.1, 55.5, 34, 59.8, 34.6, 63.8, 35.6, 67.3, 37.2, 70.1, 39.1, 72.2, 41.4, 73.6, 43.9, 74, 46.5)
+width = 4
+default_color = Color(0.37, 0.33, 0.29, 1)
+
+[node name="Arch74" type="Line2D" parent="World/PlaceholderArt/Arcade"]
+points = PackedVector2Array(74, 46.5, 74.4, 43.6, 75.7, 40.7, 77.7, 38.1, 80.4, 35.8, 83.8, 33.8, 87.6, 32.4, 91.7, 31.4, 96, 31, 100.3, 31.2, 104.4, 31.9, 108.2, 33.1, 111.6, 34.8, 114.3, 36.9, 116.3, 39.2, 117.6, 41.8, 118, 44.6)
+width = 4
+default_color = Color(0.37, 0.33, 0.29, 1)
+
+[node name="Arch118" type="Line2D" parent="World/PlaceholderArt/Arcade"]
+points = PackedVector2Array(118, 44.6, 118.8, 38.7, 121.2, 33, 125.1, 27.8, 130.3, 23.2, 136.7, 19.4, 143.9, 16.6, 151.8, 14.9, 160, 14.3, 168.2, 14.9, 176.1, 16.6, 183.3, 19.4, 189.7, 23.2, 194.9, 27.8, 198.8, 33, 201.2, 38.7, 202, 44.6)
+width = 4
+default_color = Color(0.37, 0.33, 0.29, 1)
+
+[node name="Arch202" type="Line2D" parent="World/PlaceholderArt/Arcade"]
+points = PackedVector2Array(202, 44.6, 202.4, 41.8, 203.7, 39.2, 205.7, 36.9, 208.4, 34.8, 211.8, 33.1, 215.6, 31.9, 219.7, 31.2, 224, 31, 228.3, 31.4, 232.4, 32.4, 236.2, 33.8, 239.6, 35.8, 242.3, 38.1, 244.3, 40.7, 245.6, 43.6, 246, 46.5)
+width = 4
+default_color = Color(0.37, 0.33, 0.29, 1)
+
+[node name="Arch246" type="Line2D" parent="World/PlaceholderArt/Arcade"]
+points = PackedVector2Array(246, 46.5, 246.4, 43.9, 247.8, 41.4, 249.9, 39.1, 252.7, 37.2, 256.2, 35.6, 260.2, 34.6, 264.5, 34, 269, 34.1, 273.5, 34.7, 277.8, 35.9, 281.8, 37.7, 285.3, 39.9, 288.1, 42.5, 290.2, 45.5, 291.6, 48.7, 292, 52)
+width = 4
+default_color = Color(0.37, 0.33, 0.29, 1)
+
+[node name="ArchLeftEdge" type="Line2D" parent="World/PlaceholderArt/Arcade"]
+points = PackedVector2Array(5, 38.8, 9.5, 38.9, 13.8, 39.5, 17.8, 40.6, 21.3, 42.3, 24.1, 44.3, 26.2, 46.7, 27.6, 49.3, 28, 52)
+width = 4
+default_color = Color(0.37, 0.33, 0.29, 1)
+
+[node name="ArchRightEdge" type="Line2D" parent="World/PlaceholderArt/Arcade"]
+points = PackedVector2Array(292, 52, 292.4, 49.3, 293.8, 46.7, 295.9, 44.3, 298.7, 42.3, 302.2, 40.6, 306.2, 39.5, 310.5, 38.9, 315, 38.8)
+width = 4
+default_color = Color(0.37, 0.33, 0.29, 1)
+
+[node name="Pier1" type="ColorRect" parent="World/PlaceholderArt/Arcade"]
+offset_left = 22
+offset_top = 52
+offset_right = 34
+offset_bottom = 110.7
+mouse_filter = 2
+color = Color(0.33, 0.29, 0.26, 1)
+
+[node name="Pier1Shade" type="ColorRect" parent="World/PlaceholderArt/Arcade"]
+offset_left = 30
+offset_top = 52
+offset_right = 34
+offset_bottom = 110.7
+mouse_filter = 2
+color = Color(0.26, 0.23, 0.21, 1)
+
+[node name="Pier1Capital" type="ColorRect" parent="World/PlaceholderArt/Arcade"]
+offset_left = 21
+offset_top = 52
+offset_right = 35
+offset_bottom = 54
+mouse_filter = 2
+color = Color(0.37, 0.33, 0.29, 1)
+
+[node name="Pier1Base" type="ColorRect" parent="World/PlaceholderArt/Arcade"]
+offset_left = 21
+offset_top = 108.7
+offset_right = 35
+offset_bottom = 110.7
+mouse_filter = 2
+color = Color(0.37, 0.33, 0.29, 1)
+
+[node name="Pier2" type="ColorRect" parent="World/PlaceholderArt/Arcade"]
+offset_left = 69.4
+offset_top = 46.5
+offset_right = 78.6
+offset_bottom = 92.4
+mouse_filter = 2
+color = Color(0.33, 0.29, 0.26, 1)
+
+[node name="Pier2Shade" type="ColorRect" parent="World/PlaceholderArt/Arcade"]
+offset_left = 75.5
+offset_top = 46.5
+offset_right = 78.6
+offset_bottom = 92.4
+mouse_filter = 2
+color = Color(0.26, 0.23, 0.21, 1)
+
+[node name="Pier2Capital" type="ColorRect" parent="World/PlaceholderArt/Arcade"]
+offset_left = 68.4
+offset_top = 46.5
+offset_right = 79.6
+offset_bottom = 48.5
+mouse_filter = 2
+color = Color(0.37, 0.33, 0.29, 1)
+
+[node name="Pier2Base" type="ColorRect" parent="World/PlaceholderArt/Arcade"]
+offset_left = 68.4
+offset_top = 90.4
+offset_right = 79.6
+offset_bottom = 92.4
+mouse_filter = 2
+color = Color(0.37, 0.33, 0.29, 1)
+
+[node name="Pier3" type="ColorRect" parent="World/PlaceholderArt/Arcade"]
+offset_left = 113.9
+offset_top = 44.6
+offset_right = 122.1
+offset_bottom = 85.8
+mouse_filter = 2
+color = Color(0.33, 0.29, 0.26, 1)
+
+[node name="Pier3Shade" type="ColorRect" parent="World/PlaceholderArt/Arcade"]
+offset_left = 119.4
+offset_top = 44.6
+offset_right = 122.1
+offset_bottom = 85.8
+mouse_filter = 2
+color = Color(0.26, 0.23, 0.21, 1)
+
+[node name="Pier3Capital" type="ColorRect" parent="World/PlaceholderArt/Arcade"]
+offset_left = 112.9
+offset_top = 44.6
+offset_right = 123.1
+offset_bottom = 46.6
+mouse_filter = 2
+color = Color(0.37, 0.33, 0.29, 1)
+
+[node name="Pier3Base" type="ColorRect" parent="World/PlaceholderArt/Arcade"]
+offset_left = 112.9
+offset_top = 83.8
+offset_right = 123.1
+offset_bottom = 85.8
+mouse_filter = 2
+color = Color(0.37, 0.33, 0.29, 1)
+
+[node name="Pier4" type="ColorRect" parent="World/PlaceholderArt/Arcade"]
+offset_left = 197.9
+offset_top = 44.6
+offset_right = 206.1
+offset_bottom = 85.8
+mouse_filter = 2
+color = Color(0.33, 0.29, 0.26, 1)
+
+[node name="Pier4Shade" type="ColorRect" parent="World/PlaceholderArt/Arcade"]
+offset_left = 203.4
+offset_top = 44.6
+offset_right = 206.1
+offset_bottom = 85.8
+mouse_filter = 2
+color = Color(0.26, 0.23, 0.21, 1)
+
+[node name="Pier4Capital" type="ColorRect" parent="World/PlaceholderArt/Arcade"]
+offset_left = 196.9
+offset_top = 44.6
+offset_right = 207.1
+offset_bottom = 46.6
+mouse_filter = 2
+color = Color(0.37, 0.33, 0.29, 1)
+
+[node name="Pier4Base" type="ColorRect" parent="World/PlaceholderArt/Arcade"]
+offset_left = 196.9
+offset_top = 83.8
+offset_right = 207.1
+offset_bottom = 85.8
+mouse_filter = 2
+color = Color(0.37, 0.33, 0.29, 1)
+
+[node name="Pier5" type="ColorRect" parent="World/PlaceholderArt/Arcade"]
+offset_left = 241.4
+offset_top = 46.5
+offset_right = 250.6
+offset_bottom = 92.4
+mouse_filter = 2
+color = Color(0.33, 0.29, 0.26, 1)
+
+[node name="Pier5Shade" type="ColorRect" parent="World/PlaceholderArt/Arcade"]
+offset_left = 247.5
+offset_top = 46.5
+offset_right = 250.6
+offset_bottom = 92.4
+mouse_filter = 2
+color = Color(0.26, 0.23, 0.21, 1)
+
+[node name="Pier5Capital" type="ColorRect" parent="World/PlaceholderArt/Arcade"]
+offset_left = 240.4
+offset_top = 46.5
+offset_right = 251.6
+offset_bottom = 48.5
+mouse_filter = 2
+color = Color(0.37, 0.33, 0.29, 1)
+
+[node name="Pier5Base" type="ColorRect" parent="World/PlaceholderArt/Arcade"]
+offset_left = 240.4
+offset_top = 90.4
+offset_right = 251.6
+offset_bottom = 92.4
+mouse_filter = 2
+color = Color(0.37, 0.33, 0.29, 1)
+
+[node name="Pier6" type="ColorRect" parent="World/PlaceholderArt/Arcade"]
+offset_left = 286
+offset_top = 52
+offset_right = 298
+offset_bottom = 110.7
+mouse_filter = 2
+color = Color(0.33, 0.29, 0.26, 1)
+
+[node name="Pier6Shade" type="ColorRect" parent="World/PlaceholderArt/Arcade"]
+offset_left = 294
+offset_top = 52
+offset_right = 298
+offset_bottom = 110.7
+mouse_filter = 2
+color = Color(0.26, 0.23, 0.21, 1)
+
+[node name="Pier6Capital" type="ColorRect" parent="World/PlaceholderArt/Arcade"]
+offset_left = 285
+offset_top = 52
+offset_right = 299
+offset_bottom = 54
+mouse_filter = 2
+color = Color(0.37, 0.33, 0.29, 1)
+
+[node name="Pier6Base" type="ColorRect" parent="World/PlaceholderArt/Arcade"]
+offset_left = 285
+offset_top = 108.7
+offset_right = 299
+offset_bottom = 110.7
+mouse_filter = 2
+color = Color(0.37, 0.33, 0.29, 1)
+
+[node name="Candles" type="Node2D" parent="World/PlaceholderArt"]
+
+[node name="Glow1" type="Polygon2D" parent="World/PlaceholderArt/Candles"]
+color = Color(1, 0.65, 0.25, 0.16)
+polygon = PackedVector2Array(159.5, 43, 159, 45.3, 157.4, 47.2, 155.2, 48.5, 152.5, 49, 149.8, 48.5, 147.6, 47.2, 146, 45.3, 145.5, 43, 146, 40.7, 147.6, 38.8, 149.8, 37.5, 152.5, 37, 155.2, 37.5, 157.4, 38.8, 159, 40.7)
+
+[node name="Candle1" type="ColorRect" parent="World/PlaceholderArt/Candles"]
+offset_left = 152
+offset_top = 43
+offset_right = 153
+offset_bottom = 46
+mouse_filter = 2
+color = Color(0.85, 0.8, 0.66, 1)
+
+[node name="Flame1" type="ColorRect" parent="World/PlaceholderArt/Candles"]
+offset_left = 152
+offset_top = 41
+offset_right = 153
+offset_bottom = 43
+mouse_filter = 2
+color = Color(1, 0.82, 0.35, 1)
+
+[node name="Glow2" type="Polygon2D" parent="World/PlaceholderArt/Candles"]
+color = Color(1, 0.65, 0.25, 0.16)
+polygon = PackedVector2Array(175.5, 43, 175, 45.3, 173.4, 47.2, 171.2, 48.5, 168.5, 49, 165.8, 48.5, 163.6, 47.2, 162, 45.3, 161.5, 43, 162, 40.7, 163.6, 38.8, 165.8, 37.5, 168.5, 37, 171.2, 37.5, 173.4, 38.8, 175, 40.7)
+
+[node name="Candle2" type="ColorRect" parent="World/PlaceholderArt/Candles"]
+offset_left = 168
+offset_top = 43
+offset_right = 169
+offset_bottom = 46
+mouse_filter = 2
+color = Color(0.85, 0.8, 0.66, 1)
+
+[node name="Flame2" type="ColorRect" parent="World/PlaceholderArt/Candles"]
+offset_left = 168
+offset_top = 41
+offset_right = 169
+offset_bottom = 43
+mouse_filter = 2
+color = Color(1, 0.82, 0.35, 1)
+
+[node name="Glow3" type="Polygon2D" parent="World/PlaceholderArt/Candles"]
+color = Color(1, 0.65, 0.25, 0.16)
+polygon = PackedVector2Array(133.5, 87, 133, 89.3, 131.4, 91.2, 129.2, 92.5, 126.5, 93, 123.8, 92.5, 121.6, 91.2, 120, 89.3, 119.5, 87, 120, 84.7, 121.6, 82.8, 123.8, 81.5, 126.5, 81, 129.2, 81.5, 131.4, 82.8, 133, 84.7)
+
+[node name="Candle3" type="ColorRect" parent="World/PlaceholderArt/Candles"]
+offset_left = 126
+offset_top = 87
+offset_right = 127
+offset_bottom = 90
+mouse_filter = 2
+color = Color(0.85, 0.8, 0.66, 1)
+
+[node name="Flame3" type="ColorRect" parent="World/PlaceholderArt/Candles"]
+offset_left = 126
+offset_top = 85
+offset_right = 127
+offset_bottom = 87
+mouse_filter = 2
+color = Color(1, 0.82, 0.35, 1)
+
+[node name="Glow4" type="Polygon2D" parent="World/PlaceholderArt/Candles"]
+color = Color(1, 0.65, 0.25, 0.16)
+polygon = PackedVector2Array(201.5, 87, 201, 89.3, 199.4, 91.2, 197.2, 92.5, 194.5, 93, 191.8, 92.5, 189.6, 91.2, 188, 89.3, 187.5, 87, 188, 84.7, 189.6, 82.8, 191.8, 81.5, 194.5, 81, 197.2, 81.5, 199.4, 82.8, 201, 84.7)
+
+[node name="Candle4" type="ColorRect" parent="World/PlaceholderArt/Candles"]
+offset_left = 194
+offset_top = 87
+offset_right = 195
+offset_bottom = 90
+mouse_filter = 2
+color = Color(0.85, 0.8, 0.66, 1)
+
+[node name="Flame4" type="ColorRect" parent="World/PlaceholderArt/Candles"]
+offset_left = 194
+offset_top = 85
+offset_right = 195
+offset_bottom = 87
+mouse_filter = 2
+color = Color(1, 0.82, 0.35, 1)
+
+[node name="Glow5" type="Polygon2D" parent="World/PlaceholderArt/Candles"]
+color = Color(1, 0.65, 0.25, 0.16)
+polygon = PackedVector2Array(19.5, 119, 19, 121.3, 17.4, 123.2, 15.2, 124.5, 12.5, 125, 9.8, 124.5, 7.6, 123.2, 6, 121.3, 5.5, 119, 6, 116.7, 7.6, 114.8, 9.8, 113.5, 12.5, 113, 15.2, 113.5, 17.4, 114.8, 19, 116.7)
+
+[node name="Candle5" type="ColorRect" parent="World/PlaceholderArt/Candles"]
+offset_left = 12
+offset_top = 119
+offset_right = 13
+offset_bottom = 122
+mouse_filter = 2
+color = Color(0.85, 0.8, 0.66, 1)
+
+[node name="Flame5" type="ColorRect" parent="World/PlaceholderArt/Candles"]
+offset_left = 12
+offset_top = 117
+offset_right = 13
+offset_bottom = 119
+mouse_filter = 2
+color = Color(1, 0.82, 0.35, 1)
+
+[node name="Glow6" type="Polygon2D" parent="World/PlaceholderArt/Candles"]
+color = Color(1, 0.65, 0.25, 0.16)
+polygon = PackedVector2Array(307.5, 121, 307, 123.3, 305.4, 125.2, 303.2, 126.5, 300.5, 127, 297.8, 126.5, 295.6, 125.2, 294, 123.3, 293.5, 121, 294, 118.7, 295.6, 116.8, 297.8, 115.5, 300.5, 115, 303.2, 115.5, 305.4, 116.8, 307, 118.7)
+
+[node name="Candle6" type="ColorRect" parent="World/PlaceholderArt/Candles"]
+offset_left = 300
+offset_top = 121
+offset_right = 301
+offset_bottom = 124
+mouse_filter = 2
+color = Color(0.85, 0.8, 0.66, 1)
+
+[node name="Flame6" type="ColorRect" parent="World/PlaceholderArt/Candles"]
+offset_left = 300
+offset_top = 119
+offset_right = 301
+offset_bottom = 121
+mouse_filter = 2
+color = Color(1, 0.82, 0.35, 1)
+
+[node name="Glow7" type="Polygon2D" parent="World/PlaceholderArt/Candles"]
+color = Color(1, 0.65, 0.25, 0.16)
+polygon = PackedVector2Array(221.5, 103, 221, 105.3, 219.4, 107.2, 217.2, 108.5, 214.5, 109, 211.8, 108.5, 209.6, 107.2, 208, 105.3, 207.5, 103, 208, 100.7, 209.6, 98.8, 211.8, 97.5, 214.5, 97, 217.2, 97.5, 219.4, 98.8, 221, 100.7)
+
+[node name="Candle7" type="ColorRect" parent="World/PlaceholderArt/Candles"]
+offset_left = 214
+offset_top = 103
+offset_right = 215
+offset_bottom = 106
+mouse_filter = 2
+color = Color(0.85, 0.8, 0.66, 1)
+
+[node name="Flame7" type="ColorRect" parent="World/PlaceholderArt/Candles"]
+offset_left = 214
+offset_top = 101
+offset_right = 215
+offset_bottom = 103
+mouse_filter = 2
+color = Color(1, 0.82, 0.35, 1)
+
+[node name="Entrance" type="Node2D" parent="World/PlaceholderArt"]
+
+[node name="Landing" type="ColorRect" parent="World/PlaceholderArt/Entrance"]
+offset_left = 276
+offset_top = 158
+offset_right = 320
+offset_bottom = 180
+mouse_filter = 2
+color = Color(0.4, 0.36, 0.31, 1)
+
+[node name="LandingEdge" type="ColorRect" parent="World/PlaceholderArt/Entrance"]
+offset_left = 276
+offset_top = 158
+offset_right = 320
+offset_bottom = 159
+mouse_filter = 2
+color = Color(0.52, 0.47, 0.4, 1)
+
+[node name="Step1" type="ColorRect" parent="World/PlaceholderArt/Entrance"]
+offset_left = 265
+offset_top = 164
+offset_right = 276
+offset_bottom = 180
+mouse_filter = 2
+color = Color(0.37, 0.33, 0.28, 1)
+
+[node name="Step1Edge" type="ColorRect" parent="World/PlaceholderArt/Entrance"]
+offset_left = 265
+offset_top = 164
+offset_right = 276
+offset_bottom = 165
+mouse_filter = 2
+color = Color(0.5, 0.45, 0.38, 1)
+
+[node name="Step1Riser" type="ColorRect" parent="World/PlaceholderArt/Entrance"]
+offset_left = 275
+offset_top = 160
+offset_right = 276
+offset_bottom = 180
+mouse_filter = 2
+color = Color(0.18, 0.16, 0.14, 1)
+
+[node name="Step2" type="ColorRect" parent="World/PlaceholderArt/Entrance"]
+offset_left = 254
+offset_top = 168
+offset_right = 265
+offset_bottom = 180
+mouse_filter = 2
+color = Color(0.335, 0.3, 0.255, 1)
+
+[node name="Step2Edge" type="ColorRect" parent="World/PlaceholderArt/Entrance"]
+offset_left = 254
+offset_top = 168
+offset_right = 265
+offset_bottom = 169
+mouse_filter = 2
+color = Color(0.5, 0.45, 0.38, 1)
+
+[node name="Step2Riser" type="ColorRect" parent="World/PlaceholderArt/Entrance"]
+offset_left = 264
+offset_top = 164
+offset_right = 265
+offset_bottom = 180
+mouse_filter = 2
+color = Color(0.18, 0.16, 0.14, 1)
+
+[node name="Step3" type="ColorRect" parent="World/PlaceholderArt/Entrance"]
+offset_left = 243
+offset_top = 172
+offset_right = 254
+offset_bottom = 180
+mouse_filter = 2
+color = Color(0.3, 0.27, 0.23, 1)
+
+[node name="Step3Edge" type="ColorRect" parent="World/PlaceholderArt/Entrance"]
+offset_left = 243
+offset_top = 172
+offset_right = 254
+offset_bottom = 173
+mouse_filter = 2
+color = Color(0.5, 0.45, 0.38, 1)
+
+[node name="Step3Riser" type="ColorRect" parent="World/PlaceholderArt/Entrance"]
+offset_left = 253
+offset_top = 168
+offset_right = 254
+offset_bottom = 180
+mouse_filter = 2
+color = Color(0.18, 0.16, 0.14, 1)
+
+[node name="Step4" type="ColorRect" parent="World/PlaceholderArt/Entrance"]
+offset_left = 232
+offset_top = 176
+offset_right = 243
+offset_bottom = 180
+mouse_filter = 2
+color = Color(0.265, 0.24, 0.205, 1)
+
+[node name="Step4Edge" type="ColorRect" parent="World/PlaceholderArt/Entrance"]
+offset_left = 232
+offset_top = 176
+offset_right = 243
+offset_bottom = 177
+mouse_filter = 2
+color = Color(0.5, 0.45, 0.38, 1)
+
+[node name="Step4Riser" type="ColorRect" parent="World/PlaceholderArt/Entrance"]
+offset_left = 242
+offset_top = 172
+offset_right = 243
+offset_bottom = 180
+mouse_filter = 2
+color = Color(0.18, 0.16, 0.14, 1)
+
+[node name="DoorFrame" type="ColorRect" parent="World/PlaceholderArt/Entrance"]
+offset_left = 294
+offset_top = 100
+offset_right = 320
+offset_bottom = 166
+mouse_filter = 2
+color = Color(0.05, 0.04, 0.04, 1)
+
+[node name="DoorArch" type="Polygon2D" parent="World/PlaceholderArt/Entrance"]
+color = Color(0.05, 0.04, 0.04, 1)
+polygon = PackedVector2Array(294, 102, 294.2, 100, 295, 98.2, 296.2, 96.4, 297.8, 94.9, 299.8, 93.7, 302, 92.8, 304.5, 92.2, 307, 92, 309.5, 92.2, 312, 92.8, 314.2, 93.7, 316.2, 94.9, 317.8, 96.4, 319, 98.2, 319.8, 100, 320, 102)
+
+[node name="DoorArchStones" type="Line2D" parent="World/PlaceholderArt/Entrance"]
+points = PackedVector2Array(293, 102, 293.3, 99.9, 294.1, 97.8, 295.4, 95.9, 297.1, 94.2, 299.2, 92.9, 301.6, 91.8, 304.3, 91.2, 307, 91, 309.7, 91.2, 312.4, 91.8, 314.8, 92.9, 316.9, 94.2, 318.6, 95.9, 319.9, 97.8, 320.7, 99.9, 321, 102, 321, 102, 321, 166)
+width = 3
+default_color = Color(0.36, 0.32, 0.28, 1)
+
+[node name="DoorJamb" type="ColorRect" parent="World/PlaceholderArt/Entrance"]
+offset_left = 291
+offset_top = 102
+offset_right = 294
+offset_bottom = 166
+mouse_filter = 2
+color = Color(0.36, 0.32, 0.28, 1)
+
+[node name="Sarcophagus" type="Node2D" parent="World/PlaceholderArt"]
+
+[node name="Shadow" type="ColorRect" parent="World/PlaceholderArt/Sarcophagus"]
+offset_left = 186
+offset_top = 173
+offset_right = 224
+offset_bottom = 176
+mouse_filter = 2
+color = Color(0.05, 0.04, 0.04, 0.6)
+
+[node name="Body" type="ColorRect" parent="World/PlaceholderArt/Sarcophagus"]
+offset_left = 188
+offset_top = 160
+offset_right = 222
+offset_bottom = 174
+mouse_filter = 2
+color = Color(0.5, 0.14, 0.12, 1)
+
+[node name="Lid" type="ColorRect" parent="World/PlaceholderArt/Sarcophagus"]
+offset_left = 186
+offset_top = 156
+offset_right = 224
+offset_bottom = 160
+mouse_filter = 2
+color = Color(0.66, 0.22, 0.18, 1)
+
+[node name="LidRidge" type="ColorRect" parent="World/PlaceholderArt/Sarcophagus"]
+offset_left = 192
+offset_top = 154
+offset_right = 218
+offset_bottom = 156
+mouse_filter = 2
+color = Color(0.6, 0.19, 0.16, 1)
+
+[node name="Panel" type="ColorRect" parent="World/PlaceholderArt/Sarcophagus"]
+offset_left = 194
+offset_top = 163
+offset_right = 216
+offset_bottom = 171
+mouse_filter = 2
+color = Color(0.42, 0.11, 0.1, 1)
+
+[node name="NearPier" type="ColorRect" parent="World/PlaceholderArt"]
+offset_left = 0
+offset_top = 0
+offset_right = 9
+offset_bottom = 180
 mouse_filter = 2
 color = Color(0.06, 0.05, 0.05, 1)
+
+[node name="NearPierEdge" type="ColorRect" parent="World/PlaceholderArt"]
+offset_left = 9
+offset_top = 0
+offset_right = 11
+offset_bottom = 180
+mouse_filter = 2
+color = Color(0.14, 0.12, 0.11, 1)
 
 [node name="Background" type="TextureRect" parent="World"]
 offset_right = 320.0
@@ -129,83 +828,160 @@ offset_bottom = 180.0
 mouse_filter = 2
 
 [node name="Door" type="Node2D" parent="World"]
-position = Vector2(308, 124)
+position = Vector2(307, 166)
 
 [node name="Panel" type="ColorRect" parent="World/Door"]
-offset_left = -10.0
-offset_top = -56.0
-offset_right = 10.0
+offset_left = -12.0
+offset_top = -64.0
+offset_right = 12.0
 mouse_filter = 2
 color = Color(0.42, 0.27, 0.14, 1)
 
-[node name="Bar" type="ColorRect" parent="World/Door"]
-offset_left = -10.0
-offset_top = -34.0
-offset_right = 10.0
-offset_bottom = -30.0
+[node name="BarTop" type="ColorRect" parent="World/Door"]
+offset_left = -12.0
+offset_top = -50.0
+offset_right = 12.0
+offset_bottom = -47.0
+mouse_filter = 2
+color = Color(0.25, 0.15, 0.08, 1)
+
+[node name="BarBottom" type="ColorRect" parent="World/Door"]
+offset_left = -12.0
+offset_top = -18.0
+offset_right = 12.0
+offset_bottom = -15.0
 mouse_filter = 2
 color = Color(0.25, 0.15, 0.08, 1)
 
 [node name="Markers" type="Node2D" parent="World"]
 
 [node name="SoldierTarget" type="Marker2D" parent="World/Markers"]
-position = Vector2(150, 106)
+position = Vector2(170, 132)
 
 [node name="SoldierStrike" type="Marker2D" parent="World/Markers"]
-position = Vector2(116, 106)
+position = Vector2(84, 132)
 
 [node name="NiccoloGuardSpot" type="Marker2D" parent="World/Markers"]
-position = Vector2(88, 106)
+position = Vector2(62, 132)
 
 [node name="Actors" type="Node2D" parent="World"]
+y_sort_enabled = true
 
-[node name="Faithful" type="Node2D" parent="World/Actors"]
+[node name="Refugees" type="Node2D" parent="World/Actors"]
+y_sort_enabled = true
 
-[node name="Faithful1" parent="World/Actors/Faithful" instance=ExtResource("2_actor")]
-position = Vector2(92, 64)
+[node name="Refugee1" parent="World/Actors/Refugees" instance=ExtResource("2_actor")]
+position = Vector2(134, 92)
 texture = ExtResource("4_npc")
-tint = Color(0.6, 0.6, 0.65, 1)
+tint = Color(0.62, 0.58, 0.55, 1)
 facing = &"up"
 
-[node name="Faithful2" parent="World/Actors/Faithful" instance=ExtResource("2_actor")]
-position = Vector2(120, 64)
+[node name="Sprite2D" parent="World/Actors/Refugees/Refugee1" index="0"]
+position = Vector2(0, 4)
+scale = Vector2(1, 0.8)
+
+[node name="Refugee2" parent="World/Actors/Refugees" instance=ExtResource("2_actor")]
+position = Vector2(186, 92)
 texture = ExtResource("4_npc")
-tint = Color(0.55, 0.5, 0.45, 1)
+tint = Color(0.55, 0.5, 0.48, 1)
 facing = &"up"
 
-[node name="Faithful3" parent="World/Actors/Faithful" instance=ExtResource("2_actor")]
-position = Vector2(182, 80)
-texture = ExtResource("4_npc")
-tint = Color(0.6, 0.55, 0.6, 1)
-facing = &"up"
+[node name="Sprite2D" parent="World/Actors/Refugees/Refugee2" index="0"]
+position = Vector2(0, 4)
+scale = Vector2(1, 0.8)
 
-[node name="Faithful4" parent="World/Actors/Faithful" instance=ExtResource("2_actor")]
-position = Vector2(210, 80)
+[node name="Refugee3" parent="World/Actors/Refugees" instance=ExtResource("2_actor")]
+position = Vector2(96, 84)
 texture = ExtResource("4_npc")
-tint = Color(0.5, 0.55, 0.6, 1)
-facing = &"up"
+tint = Color(0.5, 0.48, 0.52, 1)
+facing = &"down"
+
+[node name="Sprite2D" parent="World/Actors/Refugees/Refugee3" index="0"]
+position = Vector2(0, 6)
+scale = Vector2(1.1, 0.6)
+
+[node name="Refugee4" parent="World/Actors/Refugees" instance=ExtResource("2_actor")]
+position = Vector2(224, 84)
+texture = ExtResource("4_npc")
+tint = Color(0.58, 0.52, 0.46, 1)
+facing = &"down"
+
+[node name="Sprite2D" parent="World/Actors/Refugees/Refugee4" index="0"]
+position = Vector2(0, 6)
+scale = Vector2(1.1, 0.6)
+
+[node name="Refugee5" parent="World/Actors/Refugees" instance=ExtResource("2_actor")]
+position = Vector2(212, 98)
+texture = ExtResource("4_npc")
+tint = Color(0.6, 0.6, 0.66, 1)
+facing = &"down"
+
+[node name="Refugee6" parent="World/Actors/Refugees" instance=ExtResource("2_actor")]
+position = Vector2(20, 100)
+texture = ExtResource("4_npc")
+tint = Color(0.52, 0.5, 0.46, 1)
+facing = &"right"
+
+[node name="Sprite2D" parent="World/Actors/Refugees/Refugee6" index="0"]
+position = Vector2(0, 6)
+scale = Vector2(1.1, 0.6)
+
+[node name="Refugee7" parent="World/Actors/Refugees" instance=ExtResource("2_actor")]
+position = Vector2(22, 114)
+scale = Vector2(0.85, 0.85)
+texture = ExtResource("4_npc")
+tint = Color(0.64, 0.56, 0.5, 1)
+facing = &"right"
+
+[node name="Sprite2D" parent="World/Actors/Refugees/Refugee7" index="0"]
+position = Vector2(0, 4)
+scale = Vector2(1, 0.8)
+
+[node name="Refugee8" parent="World/Actors/Refugees" instance=ExtResource("2_actor")]
+position = Vector2(264, 92)
+texture = ExtResource("4_npc")
+tint = Color(0.5, 0.52, 0.58, 1)
+facing = &"down"
+
+[node name="Refugee9" parent="World/Actors/Refugees" instance=ExtResource("2_actor")]
+position = Vector2(272, 106)
+texture = ExtResource("4_npc")
+tint = Color(0.6, 0.54, 0.5, 1)
+facing = &"left"
+
+[node name="Sprite2D" parent="World/Actors/Refugees/Refugee9" index="0"]
+position = Vector2(0, 6)
+scale = Vector2(1.1, 0.6)
+
+[node name="Refugee10" parent="World/Actors/Refugees" instance=ExtResource("2_actor")]
+position = Vector2(286, 120)
+scale = Vector2(0.85, 0.85)
+texture = ExtResource("4_npc")
+tint = Color(0.56, 0.5, 0.5, 1)
+facing = &"left"
+
+[node name="Sprite2D" parent="World/Actors/Refugees/Refugee10" index="0"]
+position = Vector2(0, 4)
+scale = Vector2(1, 0.8)
 
 [node name="Mother" parent="World/Actors" instance=ExtResource("3_mother")]
-position = Vector2(40, 98)
+position = Vector2(46, 120)
+facing = &"right"
 
-[node name="Sibling1" parent="World/Actors" instance=ExtResource("2_actor")]
-position = Vector2(24, 108)
-scale = Vector2(0.75, 0.75)
+[node name="Sister" parent="World/Actors" instance=ExtResource("2_actor")]
+position = Vector2(38, 132)
+scale = Vector2(0.78, 0.78)
 texture = ExtResource("4_npc")
-tint = Color(0.8, 0.9, 1, 1)
-
-[node name="Sibling2" parent="World/Actors" instance=ExtResource("2_actor")]
-position = Vector2(50, 110)
-scale = Vector2(0.75, 0.75)
-texture = ExtResource("4_npc")
-tint = Color(1, 0.95, 0.75, 1)
+tint = Color(1, 0.82, 0.8, 1)
+facing = &"right"
 
 [node name="Niccolo" parent="World/Actors" instance=ExtResource("2_actor")]
-position = Vector2(64, 100)
+position = Vector2(70, 120)
 texture = ExtResource("5_niccolo")
+facing = &"left"
 
 [node name="Soldier" parent="World/Actors" instance=ExtResource("2_actor")]
-position = Vector2(300, 106)
+position = Vector2(304, 152)
 texture = ExtResource("6_guard")
 facing = &"left"
 

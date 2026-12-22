@@ -17,10 +17,10 @@ const RED := Color(0.75, 0.0, 0.0)
 @onready var placeholder_art: Node2D = $World/PlaceholderArt
 @onready var background: TextureRect = $World/Background
 @onready var door: Node2D = $World/Door
-@onready var faithful: Node2D = $World/Actors/Faithful
+@onready var refugees: Node2D = $World/Actors/Refugees
 @onready var mother: ScriptedActor = $World/Actors/Mother
 @onready var niccolo: ScriptedActor = $World/Actors/Niccolo
-@onready var siblings: Array[ScriptedActor] = [$World/Actors/Sibling1, $World/Actors/Sibling2]
+@onready var sister: ScriptedActor = $World/Actors/Sister
 @onready var soldier: ScriptedActor = $World/Actors/Soldier
 @onready var soldier_target: Marker2D = $World/Markers/SoldierTarget
 @onready var soldier_strike: Marker2D = $World/Markers/SoldierStrike
@@ -64,11 +64,10 @@ func _play() -> void:
 	for i in KNOCK_COUNT:
 		await _knock(i)
 		if i == 0:
-			_turn_everyone(&"right")
+			_turn_everyone_to(door.global_position)
 		await _wait(0.7 - i * 0.15)
 	await _say(LINE_DANGER)
-	for sibling in siblings:
-		sibling.face(&"right")
+	sister.face_towards(door.global_position)
 	await _break_door()
 	if _finished:
 		return
@@ -77,7 +76,7 @@ func _play() -> void:
 	if _finished:
 		return
 	await niccolo.walk_to(guard_spot.global_position, 80.0)
-	niccolo.face(&"right")
+	niccolo.face_towards(soldier.global_position)
 	await _wait(0.6)
 	if _finished:
 		return
@@ -122,11 +121,12 @@ func _red_flash_and_cut() -> void:
 	await _wait(1.5)
 
 
-func _turn_everyone(direction: StringName) -> void:
-	for actor in faithful.get_children():
-		(actor as ScriptedActor).face(direction)
-	mother.face(direction)
-	niccolo.face(direction)
+func _turn_everyone_to(point: Vector2) -> void:
+	for actor in refugees.get_children():
+		(actor as ScriptedActor).face_towards(point)
+	mother.face_towards(point)
+	niccolo.face_towards(point)
+	sister.face_towards(point)
 
 
 func _finish() -> void:

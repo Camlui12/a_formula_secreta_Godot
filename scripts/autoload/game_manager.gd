@@ -11,8 +11,7 @@ const DUOMO_SCENE := "res://scenes/cutscenes/duomo.tscn"
 const HOME_SCENE := "res://scenes/levels/home_after.tscn"
 const LEVEL_2_SCENE := "res://scenes/levels/level_2.tscn"
 
-const DEMO_ENDS_AT_CHURCH := true
-const DEMO_LOCKED_SCENES: Array[String] = [DUOMO_SCENE, HOME_SCENE, LEVEL_2_SCENE]
+const DEMO_LOCKED_SCENES: Array[String] = [LEVEL_2_SCENE]
 const DEMO_END_TEXT := "Fim da demonstração"
 const DEMO_FADE_TIME := 1.0
 const DEMO_TEXT_FADE_TIME := 0.5
@@ -81,7 +80,7 @@ func go_to_menu() -> void:
 
 
 func is_scene_locked(path: String) -> bool:
-	return DEMO_ENDS_AT_CHURCH and path in DEMO_LOCKED_SCENES
+	return path in DEMO_LOCKED_SCENES
 
 
 func end_demo() -> void:
@@ -107,12 +106,8 @@ func end_demo() -> void:
 func advance_to(path: String, checkpoint: String = "", duration: float = 1.0) -> void:
 	can_pause = false
 	set_gameplay_active(false)
-	if is_scene_locked(path):
+	if is_scene_locked(path) or not ResourceLoader.exists(path):
 		await end_demo()
-		return
-	if not ResourceLoader.exists(path):
-		push_warning("Cena ainda não existe: %s" % path)
-		await go_to_menu()
 		return
 	SaveManager.save_checkpoint(path, checkpoint)
 	start_mode = StartMode.NEW

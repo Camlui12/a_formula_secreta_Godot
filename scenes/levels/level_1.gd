@@ -97,10 +97,7 @@ func _finish_level() -> void:
 	GameManager.can_pause = false
 	GameManager.set_gameplay_active(false)
 	await _play_mother_arrival()
-	if GameManager.DEMO_ENDS_AT_CHURCH:
-		GameManager.end_demo()
-		return
-	await _enter_church()
+	MusicManager.stop_all(ENTER_FADE_TIME * 3.0)
 	GameManager.advance_to(GameManager.DUOMO_SCENE)
 
 
@@ -118,18 +115,6 @@ func _play_mother_arrival() -> void:
 	mother.face_towards(player.global_position)
 	player.face_towards(mother.global_position)
 	await DialogueManager.say_text(MOTHER_LINE, MOTHER_PITCH)
-
-
-func _enter_church() -> void:
-	var entrance := church_entrance.global_position
-	MusicManager.stop_all(2.5)
-	mother.walk_to(entrance)
-	await get_tree().create_timer(0.2).timeout
-	await player.walk_to(entrance, mother.walk_speed)
-	var tween := create_tween().set_parallel()
-	tween.tween_property(mother, "modulate:a", 0.0, ENTER_FADE_TIME)
-	tween.tween_property(player, "modulate:a", 0.0, ENTER_FADE_TIME)
-	await tween.finished
 
 
 func _end_run(message: String) -> void:
